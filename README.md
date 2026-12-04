@@ -1,3 +1,7 @@
+# Resume Builder
+
+> Based on [OpenResume](https://github.com/xitanggg/open-resume) by Xitang Zhao, licensed under AGPL-3.0. This project is being modernized and extended; the original README follows.
+
 # OpenResume
 
 OpenResume is a powerful open-source resume builder and resume parser.
