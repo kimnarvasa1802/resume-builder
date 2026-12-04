@@ -1,4 +1,7 @@
 import "globals.css";
+import type { Metadata, Viewport } from "next";
+import { SITE_URL } from "lib/constants";
+import { OG_IMAGE } from "lib/seo";
 import { TopNavBar } from "components/TopNavBar";
 import { Libre_Caslon_Text, Public_Sans } from "next/font/google";
 
@@ -11,11 +14,33 @@ const display = Libre_Caslon_Text({
 });
 const ui = Public_Sans({ subsets: ["latin"], variable: "--font-ui" });
 
-export const metadata = {
-  title: "Resume Builder - Free, Private, ATS-Friendly Resumes",
-  description:
-    "Free open-source resume builder that runs in your browser: ATS-friendly PDFs, JSON Resume import/export, job description keyword match and a resume parser. Based on OpenResume.",
+const DESCRIPTION =
+  "Free resume builder in your browser: ATS-friendly PDFs, a resume checker, job description keyword match and JSON Resume import/export. No sign-up.";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Free ATS-Friendly Resume Builder, No Sign-Up | Resume Builder",
+    template: "%s | Resume Builder",
+  },
+  description: DESCRIPTION,
+  applicationName: "Resume Builder",
+  authors: [{ name: "Kim Gabriel", url: "https://portfolio.kimpose.com" }],
+  keywords: ["resume builder", "free resume builder", "ATS resume", "resume checker", "resume parser", "JSON Resume", "CV maker"],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "Resume Builder",
+    title: "Free ATS-Friendly Resume Builder, No Sign-Up",
+    description: DESCRIPTION,
+    images: [OG_IMAGE],
+  },
+  twitter: { card: "summary_large_image", images: ["/og.png"] },
+  robots: { index: true, follow: true },
 };
+
+export const viewport: Viewport = { themeColor: "#0E1525", colorScheme: "dark" };
 
 export default function RootLayout({
   children,

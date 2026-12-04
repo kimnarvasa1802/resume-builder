@@ -1,0 +1,22 @@
+# Resume Builder
+
+> Free, private resume builder that runs entirely in the browser at https://resume.kimpose.com. No sign-up; resume data is stored only in the user's browser. Based on OpenResume (AGPL-3.0), maintained by Kim Gabriel.
+
+## Pages
+- [Home](https://resume.kimpose.com/): what it does, how it works, FAQ
+- [Builder](https://resume.kimpose.com/resume-builder): edit a resume with a live PDF preview
+- [Import](https://resume.kimpose.com/resume-import): import a resume PDF or JSON Resume file, or start from scratch
+- [Resume parser](https://resume.kimpose.com/resume-parser): upload a PDF and see what applicant tracking systems (ATS) can read from it
+
+## Features
+- ATS-friendly PDFs: single-column layouts with real, selectable text, tested by reading the text back in order
+- Resume checker: a score and a list of fixes (missing contact details, bullets without numbers, weak verbs, length)
+- Job description match: shows which keywords from a job post the resume has and which are missing
+- Example bullet phrases for common roles
+- Templates: Modern and Classic; Letter and A4; several fonts and colors
+- Export: PDF, JSON Resume, plain text; import: PDF and JSON Resume
+- Free: no paywall, no watermark, no account
+
+## Source
+- Code: https://github.com/kimnarvasa1802/resume-builder
+- Original project: https://github.com/xitanggg/open-resume
