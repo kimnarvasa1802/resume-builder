@@ -9,6 +9,7 @@ export interface ResumeProfile {
 
 export interface ResumeWorkExperience {
   company: string;
+  location: string;
   jobTitle: string;
   date: string;
   descriptions: string[];

@@ -22,6 +22,7 @@ export const initialProfile: ResumeProfile = {
 
 export const initialWorkExperience: ResumeWorkExperience = {
   company: "",
+  location: "",
   jobTitle: "",
   date: "",
   descriptions: [],

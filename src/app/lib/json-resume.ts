@@ -82,22 +82,31 @@ const nonEmpty = (lines: string[]) => lines.filter((l) => l.trim() !== "");
 export const toJsonResume = (resume: Resume, customHeading?: string): JsonResume => {
   const { profile, workExperiences, educations, projects, skills, custom } = resume;
   const [city, ...region] = profile.location.split(",");
+  // First website is basics.url, any others become profiles
+  const [url, ...otherUrls] = profile.url.split(",").map((u) => u.trim()).filter(Boolean);
   return compact({
     $schema: "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
     basics: compact({
       name: profile.name,
       email: profile.email,
       phone: profile.phone,
-      url: profile.url,
+      url,
       summary: profile.summary,
       location: profile.location.trim()
         ? compact({ city: city.trim(), region: region.join(",").trim() })
         : undefined,
+      profiles: otherUrls.map((u) => ({ url: u })),
     }),
     work: workExperiences
       .filter((w) => w.company || w.jobTitle)
       .map((w) =>
-        compact({ name: w.company, position: w.jobTitle, ...toDateRange(w.date), highlights: nonEmpty(w.descriptions) })
+        compact({
+          name: w.company,
+          location: w.location,
+          position: w.jobTitle,
+          ...toDateRange(w.date),
+          highlights: nonEmpty(w.descriptions),
+        })
       ),
     education: educations
       .filter((e) => e.school || e.degree)
@@ -146,6 +155,7 @@ export const fromJsonResume = (input: unknown): { resume: Resume; customHeading:
 
   const workExperiences: ResumeWorkExperience[] = objs(input.work).map((w) => ({
     company: str(w.name) || str(w.company), // "company" is the pre-1.0 schema name
+    location: str(w.location),
     jobTitle: str(w.position),
     date: fromDateRange(str(w.startDate), str(w.endDate)),
     descriptions: [str(w.summary), ...strs(w.highlights)].filter(Boolean),
@@ -200,7 +210,9 @@ export const fromJsonResume = (input: unknown): { resume: Resume; customHeading:
       name: str(basics.name),
       email: str(basics.email),
       phone: str(basics.phone),
-      url: str(basics.url) || str(basics.website),
+      url: [str(basics.url) || str(basics.website), ...objs(basics.profiles).map((p) => str(p.url))]
+        .filter(Boolean)
+        .join(", "),
       summary: str(basics.summary),
       location: join(str(loc.city), str(loc.region)) || str(loc.address),
     },

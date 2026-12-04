@@ -72,7 +72,7 @@ export const extractWorkExperience = (sections: ResumeSectionToLines) => {
       subsectionLines.slice(descriptionsLineIdx);
     const descriptions = getBulletPointsFromLines(subsectionDescriptionsLines);
 
-    workExperiences.push({ company, jobTitle, date, descriptions });
+    workExperiences.push({ company, location: "", jobTitle, date, descriptions });
     workExperiencesScores.push({
       companyScores,
       jobTitleScores,

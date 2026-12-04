@@ -18,7 +18,8 @@ export const ResumePDFWorkExperience = ({
 }) => {
   return (
     <ResumePDFSection themeColor={themeColor} heading={heading}>
-      {workExperiences.map(({ company, jobTitle, date, descriptions }, idx) => {
+      {workExperiences.map(
+        ({ company, location, jobTitle, date, descriptions }, idx) => {
         // Hide company name if it is the same as the previous company
         const hideCompanyName =
           idx > 0 && company === workExperiences[idx - 1].company;
@@ -31,7 +32,10 @@ export const ResumePDFWorkExperience = ({
             style={idx !== 0 ? { marginTop: spacing["2"] } : {}}
           >
             {!hideCompanyName && (
-              <ResumePDFText bold={true}>{company}</ResumePDFText>
+              <View style={styles.flexRowBetween}>
+                <ResumePDFText bold={true}>{company}</ResumePDFText>
+                {location && <ResumePDFText>{location}</ResumePDFText>}
+              </View>
             )}
             <View
               style={{
@@ -49,7 +53,8 @@ export const ResumePDFWorkExperience = ({
             </View>
           </View>
         );
-      })}
+        }
+      )}
     </ResumePDFSection>
   );
 };

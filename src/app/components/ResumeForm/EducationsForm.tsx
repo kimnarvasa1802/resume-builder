@@ -74,10 +74,10 @@ export const EducationsForm = () => {
               onChange={handleEducationChange}
             />
             <Input
-              label="GPA"
+              label="GPA / Grade"
               labelClassName="col-span-2"
               name="gpa"
-              placeholder="3.81"
+              placeholder="3.81 or 8.5/10 CGPA"
               value={gpa}
               onChange={handleEducationChange}
             />

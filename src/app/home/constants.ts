@@ -20,6 +20,7 @@ export const END_HOME_RESUME: Resume = {
   workExperiences: [
     {
       company: "ABC Company",
+      location: "",
       jobTitle: "Software Engineer",
       date: "May 2023 - Present",
       descriptions: [
@@ -30,6 +31,7 @@ export const END_HOME_RESUME: Resume = {
     },
     {
       company: "DEF Organization",
+      location: "",
       jobTitle: "Software Engineer Intern",
       date: "Summer 2022",
       descriptions: [
@@ -40,6 +42,7 @@ export const END_HOME_RESUME: Resume = {
     },
     {
       company: "XYZ University",
+      location: "",
       jobTitle: "Research Assistant",
       date: "Summer 2021",
       descriptions: [

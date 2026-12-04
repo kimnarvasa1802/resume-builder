@@ -14,13 +14,13 @@ const resume: Resume = {
     name: "Jane Tester",
     email: "jane@example.com",
     phone: "(555) 123-4567",
-    url: "janetester.dev",
+    url: "janetester.dev, github.com/jane",
     summary: "Engineer who ships.",
     location: "Austin, TX",
   },
   workExperiences: [
-    { company: "Acme Corp", jobTitle: "Software Engineer", date: "Jun 2022 - Present", descriptions: ["Built X", "Led Y"] },
-    { company: "Globex", jobTitle: "Intern", date: "May 2021 - Aug 2021", descriptions: [] },
+    { company: "Acme Corp", location: "Remote", jobTitle: "Software Engineer", date: "Jun 2022 - Present", descriptions: ["Built X", "Led Y"] },
+    { company: "Globex", location: "", jobTitle: "Intern", date: "May 2021 - Aug 2021", descriptions: [] },
   ],
   educations: [
     { school: "State University", degree: "Bachelor of Science in Computer Science", date: "May 2022", gpa: "3.8", descriptions: ["Dean's list"] },
@@ -63,8 +63,9 @@ describe("toJsonResume", () => {
       url: "janetester.dev",
       summary: "Engineer who ships.",
       location: { city: "Austin", region: "TX" },
+      profiles: [{ url: "github.com/jane" }],
     });
-    expect(json.work[0]).toEqual({ name: "Acme Corp", position: "Software Engineer", startDate: "2022-06", highlights: ["Built X", "Led Y"] });
+    expect(json.work[0]).toEqual({ name: "Acme Corp", location: "Remote", position: "Software Engineer", startDate: "2022-06", highlights: ["Built X", "Led Y"] });
     expect(json.work[1]).toEqual({ name: "Globex", position: "Intern", startDate: "2021-05", endDate: "2021-08" });
     expect(json.education[0]).toEqual({
       institution: "State University",
@@ -120,7 +121,7 @@ describe("fromJsonResume", () => {
       work: [{ name: "Acme", summary: "Did things", highlights: ["One"], startDate: "2020" }],
       skills: [{ name: "Web", level: "Expert", keywords: ["HTML", "CSS"] }],
     });
-    expect(r.workExperiences[0]).toEqual({ company: "Acme", jobTitle: "", date: "2020 - Present", descriptions: ["Did things", "One"] });
+    expect(r.workExperiences[0]).toEqual({ company: "Acme", location: "", jobTitle: "", date: "2020 - Present", descriptions: ["Did things", "One"] });
     expect(r.skills.descriptions).toEqual(["Web: HTML, CSS"]);
     expect(r.skills.featuredSkills).toHaveLength(6);
   });

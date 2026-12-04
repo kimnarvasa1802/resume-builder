@@ -9,7 +9,11 @@ import {
   loadStateFromLocalStorage,
   saveStateToLocalStorage,
 } from "lib/redux/local-storage";
-import { initialResumeState, setResume } from "lib/redux/resumeSlice";
+import {
+  initialResumeState,
+  initialWorkExperience,
+  setResume,
+} from "lib/redux/resumeSlice";
 import {
   initialSettings,
   setSettings,
@@ -46,6 +50,10 @@ export const useSetInitialStore = () => {
         initialResumeState,
         state.resume
       ) as Resume;
+      // deepMerge replaces arrays, so fill new per-job fields for jobs saved before they existed
+      mergedResumeState.workExperiences = mergedResumeState.workExperiences.map(
+        (job) => ({ ...initialWorkExperience, ...job })
+      );
       dispatch(setResume(mergedResumeState));
     }
     if (state.settings) {

@@ -21,7 +21,14 @@ export const ResumePDFProfile = ({
   isPDF: boolean;
 }) => {
   const { name, email, phone, url, summary, location } = profile;
-  const iconProps = { email, phone, location, url };
+  // Several websites can be entered separated by commas (e.g. portfolio, GitHub, LinkedIn)
+  const urls = url.split(",").map((u) => u.trim()).filter(Boolean);
+  const iconProps: [string, string][] = [
+    ["email", email],
+    ["phone", phone],
+    ["location", location],
+    ...urls.map((u): [string, string] => ["url", u]),
+  ];
 
   return (
     <ResumePDFSection style={{ marginTop: spacing["0"] }}>
@@ -40,7 +47,7 @@ export const ResumePDFProfile = ({
           marginTop: spacing["0.5"],
         }}
       >
-        {Object.entries(iconProps).map(([key, value]) => {
+        {iconProps.map(([key, value], idx) => {
           if (!value) return null;
 
           let iconType = key as IconType;
@@ -80,7 +87,7 @@ export const ResumePDFProfile = ({
 
           return (
             <View
-              key={key}
+              key={idx}
               style={{
                 ...styles.flexRow,
                 alignItems: "center",

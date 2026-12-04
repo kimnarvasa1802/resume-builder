@@ -49,10 +49,10 @@ export const ProfileForm = () => {
           onChange={handleProfileChange}
         />
         <Input
-          label="Website"
+          label="Websites"
           labelClassName="col-span-4"
           name="url"
-          placeholder="linkedin.com/in/khanacademy"
+          placeholder="linkedin.com/in/khanacademy, github.com/khan"
           value={url}
           onChange={handleProfileChange}
         />

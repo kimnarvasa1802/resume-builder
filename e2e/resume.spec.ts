@@ -35,8 +35,10 @@ test("downloaded PDF has real text in reading order, and the parser reads it bac
   await page.getByLabel("Name", { exact: true }).fill("Jane Tester");
   await page.getByLabel("Email", { exact: true }).fill("jane.tester@example.com");
   await page.getByLabel("Phone", { exact: true }).fill("(555) 123-4567");
-  await page.getByLabel("Location", { exact: true }).fill("Austin, TX");
+  await page.getByLabel("Location", { exact: true }).first().fill("Austin, TX"); // profile; jobs have one too
+  await page.getByLabel("Websites", { exact: true }).fill("janetester.dev, github.com/jane");
   await page.getByLabel("Company", { exact: true }).fill("Acme Corp");
+  await page.getByLabel("Location", { exact: true }).nth(1).fill("Remote"); // job location
   await page.getByLabel("Job Title", { exact: true }).fill("Software Engineer");
   await page.getByLabel("School", { exact: true }).fill("State University");
   await page.getByLabel("Degree & Major", { exact: true }).fill("Bachelor of Science in Computer Science");
@@ -52,7 +54,7 @@ test("downloaded PDF has real text in reading order, and the parser reads it bac
 
   // 1. The PDF has a text layer (what hiring software reads), in the right order
   const text = await pdfText(file);
-  const order = ["Jane Tester", "jane.tester@example.com", "Acme Corp", "Software Engineer", "State University", "Bachelor of Science in Computer Science"];
+  const order = ["Jane Tester", "jane.tester@example.com", "janetester.dev", "github.com/jane", "Acme Corp", "Remote", "Software Engineer", "State University", "Bachelor of Science in Computer Science"];
   const positions = order.map((s) => text.indexOf(s));
   expect(positions, `PDF text was:\n${text}`).not.toContain(-1);
   expect(positions).toEqual([...positions].sort((a, b) => a - b));
