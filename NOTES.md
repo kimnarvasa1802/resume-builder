@@ -89,3 +89,14 @@ The state of OpenResume as inherited (upstream commit `4f8255a`, 2024-10-29), re
 - After: every page has 24pt top/bottom padding (page 2+ text at ~29pt). The theme bar is pinned to the top edge, so page 1 is unchanged (22.6pt vs 21.1pt). Each job, school and project stays on one page. Headings need 36pt of content after them or move to the next page.
 - Upstream PR #60 (never merged) set whole sections to "don't split", which leaves big gaps; this fix works per entry.
 - e2e test checks margins on every page and that no job is split.
+
+# M3 features, part 2 (2026-12-04)
+## Lint warnings: all fixed
+- Browser-only values (user agent, localStorage, font preference) now use `useSyncExternalStore` through `lib/use-client-value.ts`, instead of `setState` in an effect. Testimonials store a rotation number and derive class names. The parser article's `Scores` component moved out of render.
+- The React Compiler rules are errors again: `npm run lint` reports 0 problems.
+
+## Job description keyword match (new; partly covers upstream #27 without AI)
+- "Match a job description" card at the top of the builder: paste a job post, get a score and found/missing keyword chips that update as you edit.
+- `lib/keyword-match.ts`: the job post's most frequent meaningful words (top 40) plus two-word phrases that appear at least twice. Keeps tech names (C++, C#, Node.js, CI/CD, A/B). Drops filler words, contractions and "3+". "APIs" matches "API". Whole words only ("java" ≠ "javascript").
+- Known limits: a phrase mentioned once ("Core Web Vitals") shows as single words; no synonyms ("JS" ≠ "JavaScript").
+- Tests: 6 unit, 1 e2e (updates live as the resume changes).
