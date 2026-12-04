@@ -3,6 +3,7 @@ import heartSrc from "public/assets/heart.svg";
 import testimonialSpiegelSrc from "public/assets/testimonial-spiegel.jpg";
 import testimonialSantiSrc from "public/assets/testimonial-santi.jpg";
 import testimonialVivianSrc from "public/assets/testimonial-vivian.jpg";
+import { cx } from "lib/cx";
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useTailwindBreakpoints } from "lib/hooks/useTailwindBreakpoints";
@@ -86,7 +87,11 @@ export const Testimonials = ({ children }: { children?: React.ReactNode }) => {
                   }
                 }}
               >
-                <figure className="m-1 flex gap-5 rounded-3xl bg-white p-5 text-gray-900 lg:p-7">
+                {/* Faded cards behind the front one are decoration: hidden from screen readers */}
+                <figure
+                  className="m-1 flex gap-5 rounded-3xl bg-white p-5 text-gray-900 lg:p-7"
+                  aria-hidden={className !== "z-10"}
+                >
                   <Image
                     className="hidden h-24 w-24 select-none rounded-full lg:block"
                     src={src}
@@ -98,7 +103,10 @@ export const Testimonials = ({ children }: { children?: React.ReactNode }) => {
                         {quote}
                       </p>
                     </blockquote>
-                    <figcaption className="mt-3">
+                    {/* Names on faded cards would be unreadably low contrast */}
+                    <figcaption
+                      className={cx("mt-3", className !== "z-10" && "invisible")}
+                    >
                       <div className="hidden gap-2 lg:flex">
                         <div className="font-semibold">{name}</div>
                         <div

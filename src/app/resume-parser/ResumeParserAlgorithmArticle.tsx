@@ -126,7 +126,7 @@ export const ResumeParserAlgorithmArticle = ({
         (Note that x,y position is relative to the bottom left corner of the
         page, which is the origin 0,0)
       </Paragraph>
-      <div className="mt-4 max-h-72 overflow-y-scroll border scrollbar scrollbar-track-gray-100 scrollbar-thumb-gray-200 scrollbar-w-3">
+      <div tabIndex={0} className="mt-4 max-h-72 overflow-y-scroll border scrollbar scrollbar-track-gray-100 scrollbar-thumb-gray-200 scrollbar-w-3">
         <Table
           table={step1TextItemsTable}
           className="!border-none"
@@ -197,7 +197,7 @@ export const ResumeParserAlgorithmArticle = ({
         </span>
         )
       </Paragraph>
-      <div className="mt-4 max-h-96 overflow-y-scroll border scrollbar scrollbar-track-gray-100 scrollbar-thumb-gray-200 scrollbar-w-3">
+      <div tabIndex={0} className="mt-4 max-h-96 overflow-y-scroll border scrollbar scrollbar-track-gray-100 scrollbar-thumb-gray-200 scrollbar-w-3">
         <Table table={step2LinesTable} className="!border-none" />
       </div>
       {/* Step 3. Group lines into sections */}
@@ -447,7 +447,7 @@ const Step3SectionsTable = ({
   }
 
   return (
-    <div className="mt-4 max-h-96 overflow-y-scroll border scrollbar scrollbar-track-gray-100 scrollbar-thumb-gray-200 scrollbar-w-3">
+    <div tabIndex={0} className="mt-4 max-h-96 overflow-y-scroll border scrollbar scrollbar-track-gray-100 scrollbar-thumb-gray-200 scrollbar-w-3">
       <Table
         table={table}
         className="!border-none"

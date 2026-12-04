@@ -56,6 +56,7 @@ const ResumeControlBar = ({
         <MagnifyingGlassIcon className="h-5 w-5" aria-hidden="true" />
         <input
           type="range"
+          aria-label="Preview zoom"
           min={0.5}
           max={1.5}
           step={0.01}

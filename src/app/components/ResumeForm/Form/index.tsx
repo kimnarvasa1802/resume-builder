@@ -97,6 +97,7 @@ export const Form = ({
             className="block w-full border-b border-transparent text-lg font-semibold tracking-wide text-gray-900 outline-none hover:border-gray-300 hover:shadow-sm focus:border-gray-300 focus:shadow-sm"
             value={heading}
             onChange={(e) => setHeading(e.target.value)}
+            aria-label="Section heading (editable)"
           />
         </div>
         <div className="flex items-center gap-0.5">
