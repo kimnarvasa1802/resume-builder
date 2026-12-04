@@ -12,6 +12,10 @@ import addPdfSrc from "public/assets/add-pdf.svg";
 import Image from "next/image";
 import { cx } from "lib/cx";
 import { deepClone } from "lib/deep-clone";
+import { fromJsonResume, JsonResumeError } from "lib/json-resume";
+import type { Resume } from "lib/redux/types";
+
+const MAX_JSON_BYTES = 1024 * 1024;
 
 const defaultFileState = {
   name: "",
@@ -31,9 +35,15 @@ export const ResumeDropzone = ({
   const [file, setFile] = useState(defaultFileState);
   const [isHoveredOnDropzone, setIsHoveredOnDropzone] = useState(false);
   const [hasNonPdfFile, setHasNonPdfFile] = useState(false);
+  const [importError, setImportError] = useState("");
   const router = useRouter();
 
   const hasFile = Boolean(file.name);
+  const isJson = file.name.toLowerCase().endsWith(".json");
+  // The parser playground only reads PDFs; the importer also takes JSON Resume files
+  const isAccepted = (name: string) =>
+    name.toLowerCase().endsWith(".pdf") ||
+    (!playgroundView && name.toLowerCase().endsWith(".json"));
 
   const setNewFile = (newFile: File) => {
     if (file.fileUrl) {
@@ -43,13 +53,14 @@ export const ResumeDropzone = ({
     const { name, size } = newFile;
     const fileUrl = URL.createObjectURL(newFile);
     setFile({ name, size, fileUrl });
+    setImportError("");
     onFileUrlChange(fileUrl);
   };
 
   const onDrop = (event: React.DragEvent<HTMLDivElement>) => {
     event.preventDefault();
     const newFile = event.dataTransfer.files[0];
-    if (newFile.name.endsWith(".pdf")) {
+    if (newFile && isAccepted(newFile.name)) {
       setHasNonPdfFile(false);
       setNewFile(newFile);
     } else {
@@ -63,6 +74,9 @@ export const ResumeDropzone = ({
     if (!files) return;
 
     const newFile = files[0];
+    if (!newFile) return;
+    if (!isAccepted(newFile.name)) return setHasNonPdfFile(true);
+    setHasNonPdfFile(false);
     setNewFile(newFile);
   };
 
@@ -71,8 +85,25 @@ export const ResumeDropzone = ({
     onFileUrlChange("");
   };
 
+  const readJsonResume = async (): Promise<{ resume: Resume; customHeading: string } | null> => {
+    if (file.size > MAX_JSON_BYTES) {
+      setImportError("This file is too large for a resume (over 1 MB).");
+      return null;
+    }
+    try {
+      return fromJsonResume(JSON.parse(await (await fetch(file.fileUrl)).text()));
+    } catch (e) {
+      setImportError(
+        e instanceof JsonResumeError ? e.message : "This file isn't valid JSON."
+      );
+      return null;
+    }
+  };
+
   const onImportClick = async () => {
-    const resume = await parseResumeFromPdf(file.fileUrl);
+    const json = isJson ? await readJsonResume() : null;
+    if (isJson && !json) return;
+    const resume = json ? json.resume : await parseResumeFromPdf(file.fileUrl);
     const settings = deepClone(initialSettings);
 
     // Set formToShow settings based on uploaded resume if users have used the app before
@@ -88,6 +119,11 @@ export const ResumeDropzone = ({
       for (const section of sections) {
         settings.formToShow[section] = sectionToFormToShow[section];
       }
+    }
+
+    if (json && resume.custom.descriptions.length > 0) {
+      settings.formToShow.custom = true;
+      settings.formToHeading.custom = json.customHeading;
     }
 
     saveStateToLocalStorage({ resume, settings });
@@ -132,7 +168,9 @@ export const ResumeDropzone = ({
                 !playgroundView && "text-lg font-semibold"
               )}
             >
-              Browse a pdf file or drop it here
+              {playgroundView
+                ? "Browse a pdf file or drop it here"
+                : "Browse a pdf or JSON Resume file, or drop it here"}
             </p>
             <p className="flex text-sm text-gray-500">
               <LockClosedIcon className="mr-1 mt-1 h-3 w-3 text-gray-400" />
@@ -167,12 +205,16 @@ export const ResumeDropzone = ({
                 <input
                   type="file"
                   className="sr-only"
-                  accept=".pdf"
+                  accept={playgroundView ? ".pdf" : ".pdf,.json"}
                   onChange={onInputChange}
                 />
               </label>
               {hasNonPdfFile && (
-                <p className="mt-6 text-red-400">Only pdf file is supported</p>
+                <p className="mt-6 text-red-400" role="alert">
+                  {playgroundView
+                    ? "Only pdf file is supported"
+                    : "Only pdf and JSON Resume (.json) files are supported"}
+                </p>
               )}
             </>
           ) : (
@@ -186,10 +228,17 @@ export const ResumeDropzone = ({
                   Import and Continue <span aria-hidden="true">→</span>
                 </button>
               )}
-              <p className={cx(" text-gray-500", !playgroundView && "mt-6")}>
-                Note: {!playgroundView ? "Import" : "Parser"} works best on
-                single column resume
-              </p>
+              {importError && (
+                <p className="mt-6 text-red-500" role="alert">
+                  {importError}
+                </p>
+              )}
+              {!isJson && (
+                <p className={cx(" text-gray-500", !playgroundView && "mt-6")}>
+                  Note: {!playgroundView ? "Import" : "Parser"} works best on
+                  single column resume
+                </p>
+              )}
             </>
           )}
         </div>

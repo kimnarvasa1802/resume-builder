@@ -69,3 +69,37 @@ test("downloaded PDF has real text in reading order, and the parser reads it bac
   await expect(value("School")).toHaveText("State University");
   expect(errors).toEqual([]);
 });
+
+test("Export JSON, then import it back on a fresh browser", async ({ page, browser }, testInfo) => {
+  await page.goto("/resume-builder");
+  await page.getByLabel("Name", { exact: true }).fill("Jane Tester");
+  await page.getByLabel("Company", { exact: true }).fill("Acme Corp");
+  await page.getByLabel("Date", { exact: true }).first().fill("Jun 2022 - Present");
+  const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Export JSON" }).click()]);
+  const file = testInfo.outputPath("resume.json");
+  await download.saveAs(file);
+  const json = JSON.parse(fs.readFileSync(file, "utf8"));
+  expect(json.basics.name).toBe("Jane Tester");
+  expect(json.work[0]).toMatchObject({ name: "Acme Corp", startDate: "2022-06" });
+
+  // A new browser context has empty localStorage, like a different computer
+  const fresh = await browser.newPage();
+  await fresh.goto("/resume-import");
+  await fresh.locator('input[type="file"]').setInputFiles(file);
+  await fresh.getByRole("button", { name: /Import and Continue/ }).click();
+  await fresh.waitForURL("**/resume-builder");
+  await expect(fresh.getByLabel("Name", { exact: true })).toHaveValue("Jane Tester");
+  await expect(fresh.getByLabel("Company", { exact: true })).toHaveValue("Acme Corp");
+  await expect(fresh.getByLabel("Date", { exact: true }).first()).toHaveValue("Jun 2022 - Present");
+  await fresh.close();
+});
+
+test("importing a JSON file that isn't a resume shows an error", async ({ page }, testInfo) => {
+  const file = testInfo.outputPath("not-a-resume.json");
+  fs.writeFileSync(file, JSON.stringify({ hello: "world" }));
+  await page.goto("/resume-import");
+  await page.locator('input[type="file"]').setInputFiles(file);
+  await page.getByRole("button", { name: /Import and Continue/ }).click();
+  await expect(page.getByRole("alert").filter({ hasText: "isn't a JSON Resume" })).toBeVisible();
+  expect(page.url()).toContain("/resume-import");
+});

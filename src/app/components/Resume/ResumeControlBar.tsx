@@ -4,7 +4,12 @@ import { useSetDefaultScale } from "components/Resume/hooks";
 import {
   MagnifyingGlassIcon,
   ArrowDownTrayIcon,
+  CodeBracketIcon,
 } from "@heroicons/react/24/outline";
+import { useAppSelector } from "lib/redux/hooks";
+import { selectResume } from "lib/redux/resumeSlice";
+import { selectHeadingByForm } from "lib/redux/settingsSlice";
+import { toJsonResume } from "lib/json-resume";
 import { usePDF } from "@react-pdf/renderer";
 import dynamic from "next/dynamic";
 
@@ -27,6 +32,18 @@ const ResumeControlBar = ({
   });
 
   const [instance, update] = usePDF({ document });
+  const resume = useAppSelector(selectResume);
+  const customHeading = useAppSelector(selectHeadingByForm("custom"));
+
+  const exportJson = () => {
+    const json = JSON.stringify(toJsonResume(resume, customHeading), null, 2);
+    const url = URL.createObjectURL(new Blob([json], { type: "application/json" }));
+    const link = window.document.createElement("a");
+    link.href = url;
+    link.download = `${fileName}.json`;
+    link.click();
+    URL.revokeObjectURL(url);
+  };
 
   // Hook to update pdf when document changes
   useEffect(() => {
@@ -59,14 +76,25 @@ const ResumeControlBar = ({
           <span className="select-none">Autoscale</span>
         </label>
       </div>
-      <a
-        className="ml-1 flex items-center gap-1 rounded-md border border-gray-300 px-3 py-0.5 hover:bg-gray-100 lg:ml-8"
-        href={instance.url!}
-        download={fileName}
-      >
-        <ArrowDownTrayIcon className="h-4 w-4" />
-        <span className="whitespace-nowrap">Download Resume</span>
-      </a>
+      <div className="ml-1 flex items-center gap-2 lg:ml-8">
+        <button
+          type="button"
+          className="flex items-center gap-1 rounded-md border border-gray-300 px-3 py-0.5 hover:bg-gray-100"
+          onClick={exportJson}
+          title="Save your data as a JSON Resume file to back up or import later"
+        >
+          <CodeBracketIcon className="h-4 w-4" aria-hidden="true" />
+          <span className="whitespace-nowrap">Export JSON</span>
+        </button>
+        <a
+          className="flex items-center gap-1 rounded-md border border-gray-300 px-3 py-0.5 hover:bg-gray-100"
+          href={instance.url!}
+          download={fileName}
+        >
+          <ArrowDownTrayIcon className="h-4 w-4" aria-hidden="true" />
+          <span className="whitespace-nowrap">Download Resume</span>
+        </a>
+      </div>
     </div>
   );
 };
