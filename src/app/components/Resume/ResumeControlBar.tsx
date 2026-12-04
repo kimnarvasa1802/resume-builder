@@ -1,14 +1,18 @@
 "use client";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useSetDefaultScale } from "components/Resume/hooks";
 import {
   MagnifyingGlassIcon,
   ArrowDownTrayIcon,
   CodeBracketIcon,
+  ClipboardDocumentIcon,
+  CheckIcon,
 } from "@heroicons/react/24/outline";
 import { useAppSelector } from "lib/redux/hooks";
 import { selectResume } from "lib/redux/resumeSlice";
-import { selectHeadingByForm } from "lib/redux/settingsSlice";
+import { selectHeadingByForm, selectSettings } from "lib/redux/settingsSlice";
+import { resumeToPlainText } from "lib/resume-to-plain-text";
+import { countPdfPages } from "lib/count-pdf-pages";
 import { toJsonResume } from "lib/json-resume";
 import { usePDF } from "@react-pdf/renderer";
 import dynamic from "next/dynamic";
@@ -34,6 +38,28 @@ const ResumeControlBar = ({
   const [instance, update] = usePDF({ document });
   const resume = useAppSelector(selectResume);
   const customHeading = useAppSelector(selectHeadingByForm("custom"));
+  const settings = useAppSelector(selectSettings);
+  const [copyStatus, setCopyStatus] = useState<"" | "Copied" | "Couldn't copy">("");
+  const [pages, setPages] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (!instance.blob) return;
+    let stale = false;
+    countPdfPages(instance.blob).then((n) => !stale && setPages(n));
+    return () => {
+      stale = true;
+    };
+  }, [instance.blob]);
+
+  const copyPlainText = async () => {
+    try {
+      await navigator.clipboard.writeText(resumeToPlainText(resume, settings));
+      setCopyStatus("Copied");
+    } catch {
+      setCopyStatus("Couldn't copy"); // e.g. clipboard permission denied
+    }
+    setTimeout(() => setCopyStatus(""), 2500);
+  };
 
   const exportJson = () => {
     const json = JSON.stringify(toJsonResume(resume, customHeading), null, 2);
@@ -76,16 +102,46 @@ const ResumeControlBar = ({
           />
           <span className="select-none">Autoscale</span>
         </label>
+        {pages !== null && (
+          <span
+            className="ml-2 whitespace-nowrap text-ink"
+            data-testid="page-count"
+            title={pages > 2 ? "Most recruiters expect one or two pages" : undefined}
+          >
+            {pages} {pages === 1 ? "page" : "pages"}
+            {pages > 2 && <span className="text-redpen"> (long)</span>}
+          </span>
+        )}
       </div>
       <div className="ml-1 flex items-center gap-2 lg:ml-8">
+        <span className="sr-only" aria-live="polite">{copyStatus}</span>
+        <button
+          type="button"
+          className="btn-secondary"
+          onClick={copyPlainText}
+          aria-label="Copy text"
+          title="Copy a plain-text version for online application forms"
+        >
+          {copyStatus === "Copied" ? (
+            <CheckIcon className="h-4 w-4 text-highlight" aria-hidden="true" />
+          ) : (
+            <ClipboardDocumentIcon className="h-4 w-4" aria-hidden="true" />
+          )}
+          <span className="hidden whitespace-nowrap xl:inline" aria-hidden="true">
+            Copy text
+          </span>
+        </button>
         <button
           type="button"
           className="btn-secondary"
           onClick={exportJson}
+          aria-label="Export JSON"
           title="Save your data as a JSON Resume file to back up or import later"
         >
           <CodeBracketIcon className="h-4 w-4" aria-hidden="true" />
-          <span className="whitespace-nowrap">Export JSON</span>
+          <span className="hidden whitespace-nowrap xl:inline" aria-hidden="true">
+            Export JSON
+          </span>
         </button>
         <a
           className="btn-primary flex items-center gap-1.5 !px-3 !py-0.5 text-sm"

@@ -10,6 +10,7 @@ import {
   selectWorkExperiences,
 } from "lib/redux/resumeSlice";
 import type { ResumeWorkExperience } from "lib/redux/types";
+import { ExampleBullets } from "components/ResumeForm/ExampleBullets";
 
 export const WorkExperiencesForm = () => {
   const workExperiences = useAppSelector(selectWorkExperiences);
@@ -84,6 +85,16 @@ export const WorkExperiencesForm = () => {
               placeholder="Bullet points"
               value={descriptions}
               onChange={handleWorkExperienceChange}
+            />
+            <ExampleBullets
+              jobTitle={jobTitle}
+              descriptions={descriptions}
+              onAdd={(bullet) =>
+                handleWorkExperienceChange("descriptions", [
+                  ...descriptions.filter((d) => d.trim()),
+                  bullet,
+                ])
+              }
             />
           </FormSection>
         );

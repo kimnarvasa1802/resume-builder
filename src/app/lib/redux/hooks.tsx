@@ -4,7 +4,12 @@ import {
   useSelector,
   type TypedUseSelectorHook,
 } from "react-redux";
-import { store, type RootState, type AppDispatch } from "lib/redux/store";
+import {
+  store,
+  resumeHistory,
+  type RootState,
+  type AppDispatch,
+} from "lib/redux/store";
 import {
   loadStateFromLocalStorage,
   saveStateToLocalStorage,
@@ -63,5 +68,6 @@ export const useSetInitialStore = () => {
       ) as Settings;
       dispatch(setSettings(mergedSettingsState));
     }
+    resumeHistory.reset(); // undo starts from the saved resume, not a blank page
   }, [dispatch]);
 };

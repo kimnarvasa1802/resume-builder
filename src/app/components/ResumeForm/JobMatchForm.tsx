@@ -5,6 +5,7 @@ import { useAppSelector } from "lib/redux/hooks";
 import { selectResume } from "lib/redux/resumeSlice";
 import { matchKeywords, resumeToText } from "lib/keyword-match";
 import { cx } from "lib/cx";
+import { HighlighterMeter } from "components/HighlighterMeter";
 
 const MAX_JOB_DESCRIPTION = 20_000;
 
@@ -45,20 +46,8 @@ export const JobMatchForm = () => {
                     {found.length + missing.length} keywords from this job post.
                   </span>
                 </p>
-                {/* Highlighter bar: how much of the job post is covered */}
-                <div
-                  className="mt-2 h-3 overflow-hidden rounded-[2px] border border-ink bg-paper"
-                  role="meter"
-                  aria-label="Keyword match"
-                  aria-valuemin={0}
-                  aria-valuemax={100}
-                  aria-valuenow={score}
-                  aria-valuetext={`${score}%`}
-                >
-                  <div
-                    className="h-full bg-highlight transition-[width] duration-300"
-                    style={{ width: `${score}%` }}
-                  />
+                <div className="mt-2">
+                  <HighlighterMeter label="Keyword match" value={score} />
                 </div>
               </div>
               <KeywordList title="Missing: add the ones you really have" keywords={missing} isFound={false} />
