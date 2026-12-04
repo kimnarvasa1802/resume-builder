@@ -14,10 +14,10 @@ export default function ImportResume() {
 
   return (
     <main>
-      <div className="mx-auto mt-14 max-w-3xl rounded-md border border-gray-200 px-10 py-10 text-center shadow-md">
+      <div className="paper mx-4 mt-10 max-w-2xl px-6 py-10 text-center sm:mx-auto sm:px-10 lg:mt-16">
         {!hasUsedAppBefore ? (
           <>
-            <h1 className="text-lg font-semibold text-gray-900">
+            <h1 className="text-2xl font-bold">
               Import data from an existing resume
             </h1>
             <ResumeDropzone
@@ -45,7 +45,7 @@ export default function ImportResume() {
                 <OrDivider />
               </>
             )}
-            <h1 className="font-semibold text-gray-900">
+            <h1 className="text-2xl font-bold">
               Override data with a new resume
             </h1>
             <ResumeDropzone
@@ -60,10 +60,10 @@ export default function ImportResume() {
 }
 
 const OrDivider = () => (
-  <div className="mx-[-2.5rem] flex items-center pb-6 pt-8" aria-hidden="true">
-    <div className="flex-grow border-t border-gray-200" />
-    <span className="mx-2 mt-[-2px] flex-shrink text-lg text-gray-500">or</span>
-    <div className="flex-grow border-t border-gray-200" />
+  <div className="flex items-center pb-6 pt-8" aria-hidden="true">
+    <div className="flex-grow border-t border-rule" />
+    <span className="mx-3 mt-[-2px] flex-shrink font-display text-lg italic text-pencil">or</span>
+    <div className="flex-grow border-t border-rule" />
   </div>
 );
 
@@ -76,11 +76,11 @@ const SectionWithHeadingAndCreateButton = ({
 }) => {
   return (
     <>
-      <p className="font-semibold text-gray-900">{heading}</p>
+      <p className="font-semibold text-ink">{heading}</p>
       <div className="mt-5">
         <Link
           href="/resume-builder"
-          className="outline-theme-blue rounded-full bg-sky-700 px-6 pb-2 pt-1.5 text-base font-semibold text-white"
+          className="btn-primary"
         >
           {buttonText}
         </Link>

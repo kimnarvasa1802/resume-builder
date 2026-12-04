@@ -26,14 +26,14 @@ export const InputGroupWrapper = ({
   className?: string;
   children?: React.ReactNode;
 }) => (
-  <label className={`text-base font-medium text-gray-700 ${className}`}>
+  <label className={`text-sm font-semibold text-ink ${className}`}>
     {label}
     {children}
   </label>
 );
 
 export const INPUT_CLASS_NAME =
-  "mt-1 px-3 py-2 block w-full rounded-md border border-gray-300 text-gray-900 shadow-sm outline-none font-normal text-base";
+  "mt-1 px-3 py-2 block w-full rounded-[3px] border border-rule bg-paper text-ink outline-none font-normal text-base placeholder:text-[#8a93a6] hover:border-ink/40 focus:border-ink focus:ring-1 focus:ring-ink";
 
 export const Input = <K extends string>({
   name,

@@ -88,7 +88,7 @@ test("Export JSON, then import it back on a fresh browser", async ({ page, brows
   const fresh = await browser.newPage();
   await fresh.goto("/resume-import");
   await fresh.locator('input[type="file"]').setInputFiles(file);
-  await fresh.getByRole("button", { name: /Import and Continue/ }).click();
+  await fresh.getByRole("button", { name: /Import and continue/i }).click();
   await fresh.waitForURL("**/resume-builder");
   await expect(fresh.getByLabel("Name", { exact: true })).toHaveValue("Jane Tester");
   await expect(fresh.getByLabel("Company", { exact: true })).toHaveValue("Acme Corp");
@@ -101,7 +101,7 @@ test("importing a JSON file that isn't a resume shows an error", async ({ page }
   fs.writeFileSync(file, JSON.stringify({ hello: "world" }));
   await page.goto("/resume-import");
   await page.locator('input[type="file"]').setInputFiles(file);
-  await page.getByRole("button", { name: /Import and Continue/ }).click();
+  await page.getByRole("button", { name: /Import and continue/i }).click();
   await expect(page.getByRole("alert").filter({ hasText: "isn't a JSON Resume" })).toBeVisible();
   expect(page.url()).toContain("/resume-import");
 });

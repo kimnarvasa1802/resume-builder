@@ -119,3 +119,11 @@ The state of OpenResume as inherited (upstream commit `4f8255a`, 2024-10-29), re
 - README rewritten with before/after, fixed issues, tests, screenshots (`docs/`). Original README in `docs/ORIGINAL_README.md`.
 - Portfolio card: branch `add-resume-builder` in the portfolio repo (not merged; merge after the subdomain is live).
 - Not done: Cloudflare deploy and `resume.kimpose.com` (blocked by permissions here; steps in the README Deploy section), upstream PR to OpenResume (your call).
+
+# Design (2026-12-04)
+Concept: **ink, paper and a highlighter**. The page is a desk, editing sections are sheets of paper, and the one bold element is a yellow highlighter, the tool a recruiter skims a resume with.
+- Colors (`tailwind.config.js`): ink `#1C2541` (text, outlines, default resume color), desk `#ECEFF4`, paper `#FFFFFF`, highlight `#FFE15C` (main actions and matched keywords only), red pen `#B3261E` (missing keywords and errors only), pencil `#545E72` (secondary text), rule `#D3D9E3`.
+- Type: Libre Caslon Text for headings and the wordmark, Public Sans for the UI, both self-hosted by `next/font`.
+- Components (`globals.css`): `.btn-primary` (highlighter button with an ink offset shadow), `.btn-secondary`, `.marker` (highlighted text), `.paper` (a sheet on a sheet).
+- Job match: matched keywords look highlighted; missing ones get a red-pen wavy underline; the score is a highlighter bar (`role=meter`).
+- Avoided on purpose: gradients, dot backgrounds, rounded floating cards, arrows in buttons, all-caps labels. Motion: only the hero's typing resume (shown finished with reduced motion).

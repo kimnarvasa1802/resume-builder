@@ -1,32 +1,37 @@
+// A real sequence, so the steps are numbered
 const STEPS = [
-  { title: "Add a resume pdf", text: "or create from scratch" },
-  { title: "Preview design", text: "and make edits" },
-  { title: "Download new resume", text: "and apply with confidence" },
+  {
+    title: "Start fresh or import",
+    text: "Import a PDF or a JSON Resume file, or start from a blank page.",
+  },
+  {
+    title: "Edit and preview",
+    text: "The PDF updates as you type. Paste a job post to see which keywords you're missing.",
+  },
+  {
+    title: "Download",
+    text: "Get a PDF with real, selectable text, ready to upload to any job site.",
+  },
 ];
 
-export const Steps = () => {
-  return (
-    <section className="mx-auto mt-8 rounded-2xl bg-sky-50 bg-dot px-8 pb-12 pt-10 lg:mt-2">
-      <h1 className="text-center text-3xl font-bold">3 Simple Steps</h1>
-      <div className="mt-8 flex justify-center">
-        <dl className="flex flex-col gap-y-10 lg:flex-row lg:justify-center lg:gap-x-20">
-          {STEPS.map(({ title, text }, idx) => (
-            <div className="relative self-start pl-14" key={idx}>
-              <dt className="text-lg font-bold">
-                <div className="bg-primary absolute left-0 top-1 flex h-10 w-10 select-none items-center justify-center rounded-full p-[3.5px] opacity-80">
-                  <div className="flex h-full w-full items-center justify-center rounded-full bg-white">
-                    <div className="text-primary -mt-0.5 text-2xl">
-                      {idx + 1}
-                    </div>
-                  </div>
-                </div>
-                {title}
-              </dt>
-              <dd>{text}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-    </section>
-  );
-};
+export const Steps = () => (
+  <section className="border-t border-rule py-16 lg:py-20">
+    <h2 className="text-3xl font-bold">How it works</h2>
+    <ol className="mt-10 grid gap-10 lg:grid-cols-3 lg:gap-12">
+      {STEPS.map(({ title, text }, idx) => (
+        <li key={title} className="flex gap-5">
+          <span
+            className="font-display text-5xl italic leading-none text-ink/25"
+            aria-hidden="true"
+          >
+            {idx + 1}
+          </span>
+          <div>
+            <h3 className="text-xl font-bold">{title}</h3>
+            <p className="mt-2 leading-relaxed text-pencil">{text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+);

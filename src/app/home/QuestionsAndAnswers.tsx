@@ -65,13 +65,13 @@ const QAS = [
 
 export const QuestionsAndAnswers = () => {
   return (
-    <section className="mx-auto max-w-3xl divide-y divide-gray-300 lg:mt-4 lg:px-2">
-      <h2 className="text-center text-3xl font-bold">Questions & Answers</h2>
-      <div className="mt-6 divide-y divide-gray-300">
+    <section className="grid gap-8 border-t border-rule py-16 lg:grid-cols-[1fr_2fr] lg:gap-16 lg:py-20">
+      <h2 className="text-3xl font-bold">Questions</h2>
+      <div className="max-w-2xl divide-y divide-rule">
         {QAS.map(({ question, answer }) => (
-          <div key={question} className="py-6">
-            <h3 className="font-semibold leading-7">{question}</h3>
-            <div className="mt-3 grid gap-2 leading-7 text-gray-600">
+          <div key={question} className="py-6 first:pt-0">
+            <h3 className="text-xl font-bold leading-8">{question}</h3>
+            <div className="mt-3 grid gap-3 leading-7 text-pencil">
               {answer}
             </div>
           </div>

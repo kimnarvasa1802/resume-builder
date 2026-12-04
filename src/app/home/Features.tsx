@@ -1,62 +1,39 @@
-import Image from "next/image";
-import featureFreeSrc from "public/assets/feature-free.svg";
-import featureUSSrc from "public/assets/feature-us.svg";
-import featurePrivacySrc from "public/assets/feature-privacy.svg";
-import featureOpenSourceSrc from "public/assets/feature-open-source.svg";
 import { Link } from "components/documentation";
 
 const FEATURES = [
   {
-    src: featureFreeSrc,
-    title: "Free Forever",
-    text: "Everyone should have free and easy access to a modern, professional resume design",
+    title: "Readable by hiring software",
+    text: "Single-column layouts with real, selectable text. Every release is tested by downloading a PDF and reading it back in order.",
   },
   {
-    src: featureUSSrc,
-    title: "U.S. Best Practices",
-    text: "Single-column layouts with real, selectable text that hiring software (ATS) reads in the right order, checked by automated tests",
+    title: "Private",
+    text: "There are no accounts and no server. Your resume is saved in your browser and nowhere else.",
   },
   {
-    src: featurePrivacySrc,
-    title: "Privacy Focus",
-    text: "Your data stays in your browser, so only you have access to it and you stay in control",
+    title: "Free",
+    text: "No paywall, no watermark and no trial. Download as many times as you like.",
   },
   {
-    src: featureOpenSourceSrc,
-    title: "Open-Source",
+    title: "Open source",
     text: (
       <>
-        Resume Builder is open source, based on OpenResume, and its source code can be viewed
-        by anyone on its{" "}
-        <Link href="https://github.com/kimnarvasa1802/resume-builder">
-          GitHub repository
-        </Link>
+        Based on OpenResume. Read or improve the code on{" "}
+        <Link href="https://github.com/kimnarvasa1802/resume-builder">GitHub</Link>.
       </>
     ),
   },
 ];
 
-export const Features = () => {
-  return (
-    <section className="py-16 lg:py-36">
-      <div className="mx-auto lg:max-w-4xl">
-        <dl className="grid grid-cols-1 justify-items-center gap-y-8 lg:grid-cols-2 lg:gap-x-6 lg:gap-y-16">
-          {FEATURES.map(({ src, title, text }) => (
-            // <dl> may only hold <dt>/<dd> directly or wrapped in one <div>
-            <div className="relative mx-2 w-96 self-center pl-16" key={title}>
-              <dt className="text-2xl font-bold">
-                <Image
-                  src={src}
-                  className="absolute left-0 top-1 h-12 w-12"
-                  alt=""
-                />
-                {title}
-              </dt>
-              <dd className="mt-2">{text}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-    </section>
-  );
-};
+export const Features = () => (
+  <section className="border-t border-rule py-16 lg:py-20">
+    <h2 className="text-3xl font-bold">Why it&apos;s built this way</h2>
+    <dl className="mt-10 grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+      {FEATURES.map(({ title, text }) => (
+        <div key={title} className="border-t-2 border-ink pt-4">
+          <dt className="font-display text-lg font-bold">{title}</dt>
+          <dd className="mt-2 leading-relaxed text-pencil">{text}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+);

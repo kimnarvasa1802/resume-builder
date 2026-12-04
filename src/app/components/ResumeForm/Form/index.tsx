@@ -40,7 +40,7 @@ export const BaseForm = ({
   className?: string;
 }) => (
   <section
-    className={`flex flex-col gap-3 rounded-md bg-white p-6 pt-4 shadow transition-opacity duration-200 ${className}`}
+    className={`paper flex flex-col gap-3 p-6 pt-5 transition-opacity duration-200 ${className}`}
   >
     {children}
   </section>
@@ -91,10 +91,10 @@ export const Form = ({
     >
       <div className="flex items-center justify-between gap-4">
         <div className="flex grow items-center gap-2">
-          <Icon className="h-6 w-6 text-gray-600" aria-hidden="true" />
+          <Icon className="h-5 w-5 shrink-0 text-ink/50" aria-hidden="true" />
           <input
             type="text"
-            className="block w-full border-b border-transparent text-lg font-semibold tracking-wide text-gray-900 outline-none hover:border-gray-300 hover:shadow-sm focus:border-gray-300 focus:shadow-sm"
+            className="block w-full border-b border-dashed border-transparent bg-transparent font-display text-lg font-bold text-ink sm:text-xl outline-none hover:border-rule focus:border-ink"
             value={heading}
             onChange={(e) => setHeading(e.target.value)}
             aria-label="Section heading (editable)"
@@ -120,10 +120,10 @@ export const Form = ({
             onClick={() => {
               dispatch(addSectionInForm({ form }));
             }}
-            className="flex items-center rounded-md bg-white py-2 pl-3 pr-4 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50"
+            className="btn-secondary py-1.5 font-semibold"
           >
             <PlusSmallIcon
-              className="-ml-0.5 mr-1.5 h-5 w-5 text-gray-400"
+              className="-ml-1 h-5 w-5 text-ink/60"
               aria-hidden="true"
             />
             {addButtonText}

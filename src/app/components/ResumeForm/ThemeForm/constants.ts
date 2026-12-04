@@ -1,4 +1,5 @@
 export const THEME_COLORS = [
+  "#1c2541", // Ink (default)
   "#f87171", // Red-400
   "#ef4444", // Red-500
   "#fb923c", // Orange-400

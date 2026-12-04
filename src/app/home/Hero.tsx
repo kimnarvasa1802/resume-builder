@@ -1,35 +1,36 @@
 import Link from "next/link";
-import { FlexboxSpacer } from "components/FlexboxSpacer";
 import { AutoTypingResume } from "home/AutoTypingResume";
 
-export const Hero = () => {
-  return (
-    <section className="lg:flex lg:h-[825px] lg:justify-center">
-      <FlexboxSpacer maxWidth={75} minWidth={0} className="hidden lg:block" />
-      <div className="mx-auto max-w-xl pt-8 text-center lg:mx-0 lg:grow lg:pt-32 lg:text-left">
-        <h1 className="text-primary pb-2 text-4xl font-bold lg:text-5xl">
-          Create a professional
-          <br />
-          resume easily
-        </h1>
-        <p className="mt-3 text-lg lg:mt-5 lg:text-xl">
-          With this free, open-source, and powerful resume builder
-        </p>
-        <Link href="/resume-import" className="btn-primary mt-6 lg:mt-14">
-          Create Resume <span aria-hidden="true">→</span>
+export const Hero = () => (
+  <section className="grid grid-cols-1 items-center gap-12 pb-16 pt-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16 lg:pb-24 lg:pt-20">
+    <div className="max-w-xl">
+      <h1 className="text-4xl font-bold leading-[1.12] tracking-tight lg:text-[3.4rem]">
+        A resume that reads well to recruiters and to hiring software.
+      </h1>
+      <p className="mt-6 max-w-md text-lg leading-relaxed text-pencil">
+        Fill in a form, watch the PDF update as you type, and download it. Free,
+        no sign-up, and your data never leaves your browser.
+      </p>
+      <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
+        <Link href="/resume-import" className="btn-primary text-lg">
+          Create your resume
         </Link>
-        <p className="ml-6 mt-3 text-sm text-gray-600">No sign up required</p>
-        <p className="mt-3 text-sm text-gray-600 lg:mt-36">
-          Already have a resume? Test its ATS readability with the{" "}
-          <Link href="/resume-parser" className="underline underline-offset-2">
-            resume parser
-          </Link>
-        </p>
+        <Link
+          href="/resume-parser"
+          className="font-medium text-ink underline decoration-rule decoration-2 underline-offset-4 hover:decoration-ink"
+        >
+          Check a resume you already have
+        </Link>
       </div>
-      <FlexboxSpacer maxWidth={100} minWidth={50} className="hidden lg:block" />
-      <div className="mt-6 flex justify-center lg:mt-4 lg:block lg:grow">
+    </div>
+    <figure className="mx-auto min-w-0 max-w-full lg:mx-0">
+      {/* The resume sits on the desk like a printed page */}
+      <div className="paper overflow-hidden lg:-rotate-1">
         <AutoTypingResume />
       </div>
-    </section>
-  );
-};
+      <figcaption className="mt-4 text-center text-sm text-pencil lg:text-left">
+        The real PDF renderer, typing out a sample resume.
+      </figcaption>
+    </figure>
+  </section>
+);

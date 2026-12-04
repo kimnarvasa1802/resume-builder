@@ -133,8 +133,8 @@ export const ResumeDropzone = ({
   return (
     <div
       className={cx(
-        "flex justify-center rounded-md border-2 border-dashed border-gray-300 px-6 ",
-        isHoveredOnDropzone && "border-sky-400",
+        "flex justify-center rounded-[3px] border-2 border-dashed border-rule bg-paper px-6",
+        isHoveredOnDropzone && "border-ink bg-highlight/20",
         playgroundView ? "pb-6 pt-4" : "py-12",
         className
       )}
@@ -164,7 +164,7 @@ export const ResumeDropzone = ({
           <>
             <p
               className={cx(
-                "pt-3 text-gray-700",
+                "pt-3 text-ink",
                 !playgroundView && "text-lg font-semibold"
               )}
             >
@@ -172,19 +172,19 @@ export const ResumeDropzone = ({
                 ? "Browse a pdf file or drop it here"
                 : "Browse a pdf or JSON Resume file, or drop it here"}
             </p>
-            <p className="flex text-sm text-gray-500">
-              <LockClosedIcon className="mr-1 mt-1 h-3 w-3 text-gray-400" />
+            <p className="flex justify-center text-sm text-pencil">
+              <LockClosedIcon className="mr-1 mt-1 h-3 w-3 text-pencil" aria-hidden="true" />
               File data is used locally and never leaves your browser
             </p>
           </>
         ) : (
           <div className="flex items-center justify-center gap-3 pt-3">
-            <div className="pl-7 font-semibold text-gray-900">
+            <div className="pl-7 font-semibold text-ink">
               {file.name} - {getFileSizeString(file.size)}
             </div>
             <button
               type="button"
-              className="outline-theme-blue rounded-md p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-500"
+              className="rounded-[3px] p-1 text-pencil hover:bg-desk hover:text-ink"
               title="Remove file"
               onClick={onRemove}
             >
@@ -197,8 +197,8 @@ export const ResumeDropzone = ({
             <>
               <label
                 className={cx(
-                  "within-outline-theme-purple cursor-pointer rounded-full px-6 pb-2.5 pt-2 font-semibold shadow-sm",
-                  playgroundView ? "border" : "bg-primary"
+                  "within-outline-theme-purple inline-block cursor-pointer rounded-[3px] border-2 border-ink px-5 py-2 font-semibold",
+                  playgroundView ? "bg-paper text-ink" : "bg-ink text-paper"
                 )}
               >
                 Browse file
@@ -225,7 +225,7 @@ export const ResumeDropzone = ({
                   className="btn-primary"
                   onClick={onImportClick}
                 >
-                  Import and Continue <span aria-hidden="true">→</span>
+                  Import and continue
                 </button>
               )}
               {importError && (
@@ -234,7 +234,7 @@ export const ResumeDropzone = ({
                 </p>
               )}
               {!isJson && (
-                <p className={cx(" text-gray-500", !playgroundView && "mt-6")}>
+                <p className={cx("text-pencil", !playgroundView && "mt-6")}>
                   Note: {!playgroundView ? "Import" : "Parser"} works best on
                   single column resume
                 </p>

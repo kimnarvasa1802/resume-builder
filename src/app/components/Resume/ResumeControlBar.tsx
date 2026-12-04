@@ -51,7 +51,7 @@ const ResumeControlBar = ({
   }, [update, document]);
 
   return (
-    <div className="sticky bottom-0 left-0 right-0 flex h-[var(--resume-control-bar-height)] items-center justify-center px-[var(--resume-padding)] text-gray-600 lg:justify-between">
+    <div className="sticky bottom-0 left-0 right-0 flex h-[var(--resume-control-bar-height)] items-center justify-center border-t border-rule bg-paper px-[var(--resume-padding)] text-sm text-pencil lg:justify-between">
       <div className="flex items-center gap-2">
         <MagnifyingGlassIcon className="h-5 w-5" aria-hidden="true" />
         <input
@@ -80,7 +80,7 @@ const ResumeControlBar = ({
       <div className="ml-1 flex items-center gap-2 lg:ml-8">
         <button
           type="button"
-          className="flex items-center gap-1 rounded-md border border-gray-300 px-3 py-0.5 hover:bg-gray-100"
+          className="btn-secondary"
           onClick={exportJson}
           title="Save your data as a JSON Resume file to back up or import later"
         >
@@ -88,7 +88,7 @@ const ResumeControlBar = ({
           <span className="whitespace-nowrap">Export JSON</span>
         </button>
         <a
-          className="flex items-center gap-1 rounded-md border border-gray-300 px-3 py-0.5 hover:bg-gray-100"
+          className="btn-primary flex items-center gap-1.5 !px-3 !py-0.5 text-sm"
           href={instance.url!}
           download={fileName}
         >
@@ -111,5 +111,5 @@ export const ResumeControlBarCSR = dynamic(
 );
 
 export const ResumeControlBarBorder = () => (
-  <div className="absolute bottom-[var(--resume-control-bar-height)] w-full border-t-2 bg-gray-50" />
+  <div className="absolute bottom-[var(--resume-control-bar-height)] w-full border-t border-rule" />
 );
