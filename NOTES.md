@@ -100,3 +100,22 @@ The state of OpenResume as inherited (upstream commit `4f8255a`, 2024-10-29), re
 - `lib/keyword-match.ts`: the job post's most frequent meaningful words (top 40) plus two-word phrases that appear at least twice. Keeps tech names (C++, C#, Node.js, CI/CD, A/B). Drops filler words, contractions and "3+". "APIs" matches "API". Whole words only ("java" ≠ "javascript").
 - Known limits: a phrase mentioned once ("Core Web Vitals") shows as single words; no synonyms ("JS" ≠ "JavaScript").
 - Tests: 6 unit, 1 e2e (updates live as the resume changes).
+
+# M3 part 3, M4, M5 (2026-12-04)
+## Small issues
+- #33 Location per job (form, PDF, JSON Resume `work.location`; old saved jobs get an empty location on load).
+- #124 Several websites, comma-separated, each with its own icon (JSON Resume `basics.url` + `basics.profiles`).
+- #81 Grades: any non-number text was already printed as typed; the field is now "GPA / Grade" with a CGPA example.
+- **Not done: #58 several custom sections.** Settings have a fixed set of section keys; supporting several custom sections means changing the settings shape, the forms and the PDF. It's a bigger change than the request is worth for now.
+
+## M4 accessibility and templates
+- axe (WCAG 2.1 A/AA) on all 4 pages in e2e. Fixed: unlabelled section-heading inputs and zoom slider, invalid `<dl>` markup, low-contrast text, faded testimonial cards, keyboard access to scroll areas.
+- Keyboard-only section reordering is tested. Settings selections are toggle buttons (`role=button`, `aria-pressed`).
+- New Classic template (#17): black and white, centered name, underlined headings, single column.
+- Lighthouse was not run; axe covers the automated WCAG checks.
+
+## M5 showcase
+- Branding: visible name "Resume Builder"; FAQ credits OpenResume and its authors and says this version isn't affiliated. Testimonials (quotes about the original product) removed.
+- README rewritten with before/after, fixed issues, tests, screenshots (`docs/`). Original README in `docs/ORIGINAL_README.md`.
+- Portfolio card: branch `add-resume-builder` in the portfolio repo (not merged; merge after the subdomain is live).
+- Not done: Cloudflare deploy and `resume.kimpose.com` (blocked by permissions here; steps in the plan), upstream PR to OpenResume (your call).
