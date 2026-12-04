@@ -22,7 +22,9 @@ import type { TextItem, TextItems } from "lib/parse-resume-from-pdf/types";
  * }
  */
 export const readPdf = async (fileUrl: string): Promise<TextItems> => {
-  const pdfFile = await pdfjs.getDocument(fileUrl).promise;
+  // isEvalSupported: false blocks CVE-2024-4367 (a crafted PDF running JavaScript); users upload PDFs here
+  const pdfFile = await pdfjs.getDocument({ url: fileUrl, isEvalSupported: false })
+    .promise;
   let textItems: TextItems = [];
 
   for (let i = 1; i <= pdfFile.numPages; i++) {
