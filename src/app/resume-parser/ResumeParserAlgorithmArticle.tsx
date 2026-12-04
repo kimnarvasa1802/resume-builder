@@ -58,7 +58,7 @@ export const ResumeParserAlgorithmArticle = ({
         <span key={idx}>
           {item.text}
           {idx !== line.length - 1 && (
-            <span className="select-none font-extrabold text-sky-400">
+            <span className="select-none font-extrabold text-highlight">
               &nbsp;&nbsp;{"|"}&nbsp;&nbsp;
             </span>
           )}
@@ -192,7 +192,7 @@ export const ResumeParserAlgorithmArticle = ({
         from the resume PDF added, as shown in the table below. The result is
         much more readable when displayed in lines. (Some lines might have
         multiple text items, which are separated by a blue vertical divider{" "}
-        <span className="select-none font-extrabold text-sky-400">
+        <span className="select-none font-extrabold text-highlight">
           &nbsp;{"|"}&nbsp;
         </span>
         )
@@ -408,7 +408,7 @@ const Step3SectionsTable = ({
     "bg-yellow-50",
     "bg-orange-50",
     "bg-green-50",
-    "bg-blue-50",
+    "bg-highlight/10",
     "bg-purple-50",
   ] as const;
   const sectionsEntries = Object.entries(sections);
@@ -420,7 +420,7 @@ const Step3SectionsTable = ({
           <span key={idx}>
             {item.text}
             {idx !== line.length - 1 && (
-              <span className="select-none font-extrabold text-sky-400">
+              <span className="select-none font-extrabold text-highlight">
                 &nbsp;&nbsp;{"|"}&nbsp;&nbsp;
               </span>
             )}

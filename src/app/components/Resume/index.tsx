@@ -35,7 +35,7 @@ export const Resume = () => {
       <div className="relative flex justify-center md:justify-start">
         <FlexboxSpacer maxWidth={50} className="hidden md:block" />
         {/* A slightly darker desk under the page, so it reads as a printed sheet */}
-        <div className="relative bg-[#dfe4ec]">
+        <div className="relative bg-[#090E1A]">
           <section className="h-[calc(100vh-var(--top-nav-bar-height)-var(--resume-control-bar-height))] overflow-hidden md:p-[var(--resume-padding)]">
             <ResumeIframeCSR
               documentSize={settings.documentSize}

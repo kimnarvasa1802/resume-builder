@@ -162,7 +162,7 @@ export const FormSection = ({
   return (
     <>
       {idx !== 0 && (
-        <div className="mb-4 mt-6 border-t-2 border-dotted border-gray-200" />
+        <div className="mb-4 mt-6 border-t-2 border-dotted border-rule" />
       )}
       <div className="relative grid grid-cols-6 gap-3">
         {children}

@@ -21,18 +21,16 @@ const Selection = ({
   onClick: () => void;
   children: React.ReactNode;
 }) => {
-  const selectedStyle = {
-    color: "white",
-    backgroundColor: selectedColor,
-    borderColor: selectedColor,
-    ...style,
-  };
-
+  // Selected = highlighted, whatever the resume color is (it may be too dark for this UI)
   return (
     <div
-      className="flex w-[105px] cursor-pointer items-center justify-center rounded-[3px] border border-rule bg-paper py-1.5 hover:border-ink"
+      className={
+        isSelected
+          ? "flex w-[105px] cursor-pointer items-center justify-center rounded-[3px] border border-highlight bg-highlight py-1.5 font-semibold text-onhighlight"
+          : "flex w-[105px] cursor-pointer items-center justify-center rounded-[3px] border border-rule bg-paper py-1.5 hover:border-ink"
+      }
       onClick={onClick}
-      style={isSelected ? selectedStyle : style}
+      style={style}
       onKeyDown={(e) => {
         if (["Enter", " "].includes(e.key)) {
           e.preventDefault(); // don't scroll the page on Space

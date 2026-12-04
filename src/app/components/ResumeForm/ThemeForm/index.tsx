@@ -32,8 +32,8 @@ export const ThemeForm = () => {
     <BaseForm>
       <div className="flex flex-col gap-6">
         <div className="flex items-center gap-2">
-          <Cog6ToothIcon className="h-6 w-6 text-gray-600" aria-hidden="true" />
-          <h1 className="text-lg font-semibold tracking-wide text-gray-900 ">
+          <Cog6ToothIcon className="h-6 w-6 text-pencil" aria-hidden="true" />
+          <h1 className="text-lg font-semibold tracking-wide text-ink ">
             Resume Setting
           </h1>
         </div>
@@ -52,24 +52,28 @@ export const ThemeForm = () => {
             value={settings.themeColor}
             placeholder={DEFAULT_THEME_COLOR}
             onChange={handleSettingsChange}
-            inputStyle={{ color: themeColor }}
+            swatchColor={themeColor}
           />
           <div className="mt-2 flex flex-wrap gap-2">
-            {THEME_COLORS.map((color, idx) => (
-              <div
-                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-md text-sm text-white"
-                style={{ backgroundColor: color }}
-                key={idx}
-                onClick={() => handleSettingsChange("themeColor", color)}
-                onKeyDown={(e) => {
-                  if (["Enter", " "].includes(e.key))
-                    handleSettingsChange("themeColor", color);
-                }}
-                tabIndex={0}
-              >
-                {settings.themeColor === color ? "✓" : ""}
-              </div>
-            ))}
+            {THEME_COLORS.map((color) => {
+              const isSelected = settings.themeColor === color;
+              return (
+                <button
+                  type="button"
+                  key={color}
+                  aria-label={`Resume color ${color}`}
+                  aria-pressed={isSelected}
+                  title={color}
+                  className={`flex h-9 w-9 items-center justify-center rounded-[3px] text-sm font-bold text-white ring-1 ring-ink/25 ${
+                    isSelected ? "outline outline-2 outline-offset-2 outline-highlight" : ""
+                  }`}
+                  style={{ backgroundColor: color }}
+                  onClick={() => handleSettingsChange("themeColor", color)}
+                >
+                  {isSelected ? "✓" : ""}
+                </button>
+              );
+            })}
           </div>
         </div>
         <div>

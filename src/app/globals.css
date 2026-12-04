@@ -3,6 +3,9 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    color-scheme: dark; /* dark native checkboxes, sliders, file inputs, scrollbars */
+  }
   body {
     @apply bg-desk font-sans text-ink antialiased;
   }
@@ -19,7 +22,7 @@
 @layer components {
   /* The one bold element: a highlighter stroke. Main actions look highlighted. */
   .btn-primary {
-    @apply inline-block rounded-[3px] border-2 border-ink bg-highlight px-6 py-2 font-semibold text-ink shadow-[3px_3px_0_0_theme(colors.ink)] transition-[transform,box-shadow] duration-100 hover:-translate-x-px hover:-translate-y-px hover:shadow-[4px_4px_0_0_theme(colors.ink)] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none;
+    @apply inline-block rounded-[3px] border-2 border-highlight bg-highlight px-6 py-2 font-semibold text-onhighlight shadow-[3px_3px_0_0_#B8952A] transition-[transform,box-shadow] duration-100 hover:-translate-x-px hover:-translate-y-px hover:shadow-[4px_4px_0_0_#B8952A] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none;
   }
   .btn-secondary {
     @apply inline-flex items-center gap-1.5 rounded-[3px] border border-ink/30 bg-paper px-3 py-1 text-sm font-medium text-ink hover:border-ink;
@@ -33,11 +36,11 @@
       theme(colors.highlight) calc(100% - 0.35em),
       transparent calc(100% - 0.2em)
     );
-    @apply -mx-1 rounded-[0.2em] px-1.5 [box-decoration-break:clone] [-webkit-box-decoration-break:clone];
+    @apply -mx-1 rounded-[0.2em] px-1.5 text-onhighlight [box-decoration-break:clone] [-webkit-box-decoration-break:clone];
   }
   /* A sheet of paper resting on another one */
   .paper {
-    @apply rounded-[3px] border border-rule bg-paper shadow-[0_1px_0_theme(colors.rule),0_4px_0_-1px_theme(colors.paper),0_5px_0_-1px_theme(colors.rule)];
+    @apply rounded-[3px] border border-rule bg-paper shadow-[0_4px_0_-1px_theme(colors.paper),0_5px_0_-1px_theme(colors.rule),0_12px_24px_-12px_rgb(0_0_0/0.6)];
   }
   /* Legacy class names used across the app, mapped to the new palette */
   .text-primary {
@@ -65,8 +68,8 @@
 }
 
 :root {
-  --theme-purple: #1c2541;
-  --theme-blue: #1c2541;
+  --theme-purple: #e8ecf4;
+  --theme-blue: #e8ecf4;
   /* Keep the below variable names in sync with CSS_VARIABLES in globals-css.ts */
   --top-nav-bar-height: 3.5rem;
   --resume-control-bar-height: 3rem;

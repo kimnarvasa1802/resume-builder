@@ -32,3 +32,13 @@ test("sections can be reordered with the keyboard only", async ({ page }) => {
   await expect(headings.nth(0)).toHaveValue("EDUCATION");
   await expect(headings.nth(1)).toHaveValue("WORK EXPERIENCE");
 });
+
+test("resume color swatches are labelled toggle buttons", async ({ page }) => {
+  await page.goto("/resume-builder");
+  const swatches = page.getByRole("button", { name: /^Resume color #/ });
+  expect(await swatches.count()).toBeGreaterThan(5);
+  const red = page.getByRole("button", { name: "Resume color #ef4444" });
+  await red.focus();
+  await page.keyboard.press("Enter");
+  await expect(red).toHaveAttribute("aria-pressed", "true");
+});

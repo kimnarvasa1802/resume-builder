@@ -87,7 +87,7 @@ const KeywordList = ({ title, keywords, isFound }: { title: string; keywords: st
             className={cx(
               "text-[0.95rem]",
               isFound
-                ? "marker text-ink"
+                ? "marker"
                 : "text-ink underline decoration-redpen decoration-wavy decoration-[1.5px] underline-offset-4"
             )}
           >
