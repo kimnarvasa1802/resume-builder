@@ -149,3 +149,18 @@ test("multi-page PDF: every page has top and bottom margins, and jobs are not sp
     expect(last, `job ${j} on one page`).toBe(first);
   }
 });
+
+test("job description match shows found and missing keywords, and updates as you type", async ({ page }) => {
+  await page.goto("/resume-builder");
+  await page.getByLabel("Name", { exact: true }).fill("Jane Tester");
+  await page.getByLabel("Job Title", { exact: true }).fill("React developer");
+  await page.getByText("Match a job description").click();
+  await page.getByLabel("Job description").fill("We need React and GraphQL. React daily. GraphQL APIs. Kubernetes.");
+  const missing = page.getByRole("list", { name: /Missing/ });
+  await expect(page.getByRole("list", { name: "Found" })).toContainText("react");
+  await expect(missing).toContainText("graphql");
+  await expect(missing).toContainText("kubernete"); // plural "s" is normalised away
+  await page.getByLabel("Job Title", { exact: true }).fill("React and GraphQL developer");
+  await expect(page.getByRole("list", { name: "Found" })).toContainText("graphql");
+  await expect(missing).not.toContainText("graphql");
+});
