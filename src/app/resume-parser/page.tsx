@@ -44,11 +44,14 @@ export default function ResumeParser() {
   const resume = extractResumeFromSections(sections);
 
   useEffect(() => {
-    async function test() {
-      const textItems = await readPdf(fileUrl);
-      setTextItems(textItems);
-    }
-    test();
+    // Ignore a slower, older parse (e.g. the example) finishing after the user's upload
+    let stale = false;
+    readPdf(fileUrl).then((textItems) => {
+      if (!stale) setTextItems(textItems);
+    });
+    return () => {
+      stale = true;
+    };
   }, [fileUrl]);
 
   return (
