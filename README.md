@@ -15,9 +15,11 @@ It is a revived and extended version of [OpenResume](https://github.com/xitanggg
 | Framework | Next.js 13.4, React 18 | Next.js 16, React 19 (static export) |
 | PDF libraries | pdfjs 3, React-pdf 3 | pdfjs 6, React-pdf 4 |
 | Known vulnerabilities (`npm audit`, shipped code) | 36 (6 critical), incl. CVE-2024-4367 in the PDF reader | **0** |
-| Tests | 7 unit tests | 31 unit + 15 browser (Playwright) tests, run on every push |
+| Tests | 7 unit tests | 46 unit + 30 browser (Playwright) tests, run on every push |
 | Accessibility | Not checked | axe (WCAG 2.1 AA) passes on every page; keyboard-only section reordering tested |
 | Lint | ESLint 8 | ESLint 9 with React Compiler rules, 0 problems |
+| Security headers | None | Content-Security-Policy, HSTS, nosniff and more; browser tests run under the same policy |
+| Search | Title and description only | Per-page metadata, share image, sitemap, robots.txt, llms.txt, WebApplication + FAQPage structured data (tested) |
 
 ### Fixed upstream issues
 - **#18, #12 JSON Resume import/export** (most requested, 14 👍). Export with one click and import into any JSON Resume tool, or bring a `resume.json` in. Certificates, awards, languages and other sections go into the custom section (**#1**, **#113**).
@@ -26,8 +28,13 @@ It is a revived and extended version of [OpenResume](https://github.com/xitanggg
 - **#33** Location per job · **#124** Several websites · **#81** Any grade format (GPA, CGPA, "First Class") · **#17** A second template.
 
 ### New features
+- **Check your resume.** A score out of 100 and a list of fixes: missing contact details, jobs without dates, too few bullets, bullets without numbers, weak starts like "Responsible for", "I/my", long bullets, leftover [placeholders].
+- **Example bullets** for 12 roles, picked from the job title, added in one click, with [brackets] for your own facts.
+- **Undo/redo and Start over** (which can itself be undone).
+- **Copy text:** a plain-text version for online application forms. **Page count** next to the zoom.
 - **Match a job description.** Paste a job post and see a match score with found and missing keywords. It runs in the browser with no AI and no network calls, and keeps tech names intact (C++, Node.js, CI/CD).
 - **Classic template.** Black and white, centered name, underlined headings, still single column.
+- **Dark design:** an ink desk, dark section sheets and a white resume page; a yellow highlighter marks main actions and matched keywords.
 
 | Job description match | Classic template |
 |---|---|

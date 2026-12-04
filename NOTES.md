@@ -120,10 +120,33 @@ The state of OpenResume as inherited (upstream commit `4f8255a`, 2024-10-29), re
 - Portfolio card: branch `add-resume-builder` in the portfolio repo (not merged; merge after the subdomain is live).
 - Not done: Cloudflare deploy and `resume.kimpose.com` (blocked by permissions here; steps in the README Deploy section), upstream PR to OpenResume (your call).
 
-# Design (2026-12-04)
-Concept: **ink, paper and a highlighter**. The page is a desk, editing sections are sheets of paper, and the one bold element is a yellow highlighter, the tool a recruiter skims a resume with.
-- Colors (`tailwind.config.js`): ink `#1C2541` (text, outlines, default resume color), desk `#ECEFF4`, paper `#FFFFFF`, highlight `#FFE15C` (main actions and matched keywords only), red pen `#B3261E` (missing keywords and errors only), pencil `#545E72` (secondary text), rule `#D3D9E3`.
-- Type: Libre Caslon Text for headings and the wordmark, Public Sans for the UI, both self-hosted by `next/font`.
-- Components (`globals.css`): `.btn-primary` (highlighter button with an ink offset shadow), `.btn-secondary`, `.marker` (highlighted text), `.paper` (a sheet on a sheet).
-- Job match: matched keywords look highlighted; missing ones get a red-pen wavy underline; the score is a highlighter bar (`role=meter`).
-- Avoided on purpose: gradients, dot backgrounds, rounded floating cards, arrows in buttons, all-caps labels. Motion: only the hero's typing resume (shown finished with reduced motion).
+# Design (2026-12-04, dark)
+Concept: **ink, paper and a highlighter, at night**. The page is an ink desk, editing sections are dark sheets, the resume preview stays a real white page (the brightest thing on screen), and the one bold element is a yellow highlighter, the tool a recruiter skims a resume with.
+- Colors (`tailwind.config.js`): ink `#E8ECF4` (main text), desk `#0E1525`, paper `#172038` (section sheets), highlight `#FFE15C` (main actions, matched keywords, current page, selected settings), onhighlight `#1C2541` (text on yellow), red pen `#FF8A8A` (missing keywords, checker fixes), pencil `#A6B0C6`, rule `#2C3858`. `color-scheme: dark` for native controls.
+- Type: Libre Caslon Text for headings and the wordmark, Public Sans for the UI (self-hosted by `next/font`).
+- Components (`globals.css`): `.btn-primary` (highlighter button), `.btn-secondary`, `.marker` (highlighted text), `.paper` (a sheet on a sheet); `HighlighterMeter` for scores.
+- Settings show the selected option highlighted rather than in the resume color (the default resume color, ink navy, would vanish on the dark UI).
+- Avoided on purpose: gradients, dot backgrounds, rounded floating cards, arrows in buttons, all-caps labels, third-party widgets. Motion: only the hero's typing resume (finished when reduced motion is on).
+
+# Full check (2026-12-04)
+- **Fixed:** no security headers (now CSP, HSTS, nosniff, Referrer-Policy, Permissions-Policy in `public/_headers`, applied by the e2e server too); hashed build files weren't cached (now a year, immutable); old OpenResume favicon; Next's unstyled 404; unlabelled color swatches; unused images (old logos, testimonials, company logos).
+- **Search/AI search:** per-page titles, descriptions, canonical URLs, Open Graph/Twitter share image; `robots.txt`, `sitemap.xml`, `llms.txt`; WebApplication and FAQPage JSON-LD from the same data as the visible FAQ; e2e checks for all of it.
+- **Found while testing:** a long cache on `/fonts/*` made Chrome fail to cache the 10 MB CJK font (`ERR_CACHE_WRITE_FAILURE`) and then the font didn't load, so fonts get no long cache.
+
+## Gap list vs other builders (Zety, Reactive Resume)
+| Feature | Status | Why |
+|---|---|---|
+| Resume score/checker | **Added** | 15 weighted rules in the browser, no AI |
+| Pre-written bullet suggestions | **Added** | Our own examples for 12 roles, with [placeholders] the checker flags |
+| Plain-text version | **Added** | "Copy text" for online application forms |
+| Undo/redo, start over | **Added** | Whole-resume history, typing bursts are one step |
+| Page count | **Added** | From the generated PDF |
+| Job description matching | Added earlier | |
+| Templates | 2 (Modern, Classic) | More templates later; single column on purpose for ATS |
+| Cover letter builder | Deferred | A second document type: new state, form and PDF layout |
+| Several saved resumes (one per job application) | Deferred | Changes how data is stored; needs a migration for resumes already saved in browsers |
+| Several custom sections (#58) | Deferred | Same: changes the settings shape and saved data |
+| Bold/links inside bullets | Deferred | Needs a text format in the PDF renderer and the parser |
+| DOCX export | Deferred | A second renderer to keep in sync with the PDF |
+| AI writing | Not planned | Needs a server or an API key; conflicts with "nothing leaves your browser" |
+| Profile photo | Not planned | Hurts ATS parsing and invites bias |
