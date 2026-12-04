@@ -5,9 +5,6 @@ const config = [
   {
     rules: {
       "react/no-unescaped-entities": "off",
-      // shortcut: React Compiler rules flag pre-existing code that works; warn until refactored (see NOTES.md)
-      "react-hooks/set-state-in-effect": "warn",
-      "react-hooks/static-components": "warn",
     },
   },
   { ignores: [".next/**", "out/**"] },

@@ -40,27 +40,25 @@ const SM_TESTIMONIALS_CLASSNAMES = ["z-10", "opacity-0", "opacity-0"];
 const ROTATION_INTERVAL_MS = 8 * 1000; // 8s
 
 export const Testimonials = ({ children }: { children?: React.ReactNode }) => {
-  const [testimonialsClassNames, setTestimonialsClassNames] = useState(
-    LG_TESTIMONIALS_CLASSNAMES
-  );
+  // Which testimonial is in front; class names are derived from it and the breakpoint
+  const [rotation, setRotation] = useState(0);
   const isHoveredOnTestimonial = useRef(false);
   useEffect(() => {
     const intervalId = setInterval(() => {
       if (!isHoveredOnTestimonial.current) {
-        setTestimonialsClassNames((preClassNames) => {
-          return [preClassNames[1], preClassNames[2], preClassNames[0]];
-        });
+        setRotation((r) => (r + 1) % LG_TESTIMONIALS_CLASSNAMES.length);
       }
     }, ROTATION_INTERVAL_MS);
     return () => clearInterval(intervalId);
   }, []);
 
   const { isLg } = useTailwindBreakpoints();
-  useEffect(() => {
-    setTestimonialsClassNames(
-      isLg ? LG_TESTIMONIALS_CLASSNAMES : SM_TESTIMONIALS_CLASSNAMES
-    );
-  }, [isLg]);
+  const baseClassNames = isLg
+    ? LG_TESTIMONIALS_CLASSNAMES
+    : SM_TESTIMONIALS_CLASSNAMES;
+  const testimonialsClassNames = baseClassNames.map(
+    (_, idx) => baseClassNames[(idx + rotation) % baseClassNames.length]
+  );
 
   return (
     <section className="mx-auto -mt-2 px-8 pb-24">

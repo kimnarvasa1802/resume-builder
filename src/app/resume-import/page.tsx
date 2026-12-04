@@ -1,19 +1,16 @@
 "use client";
 import { getHasUsedAppBefore } from "lib/redux/local-storage";
 import { ResumeDropzone } from "components/ResumeDropzone";
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import { useClientValue } from "lib/use-client-value";
 import Link from "next/link";
 
 export default function ImportResume() {
-  const [hasUsedAppBefore, setHasUsedAppBefore] = useState(false);
+  const hasUsedAppBefore = useClientValue(getHasUsedAppBefore, false);
   const [hasAddedResume, setHasAddedResume] = useState(false);
   const onFileUrlChange = (fileUrl: string) => {
     setHasAddedResume(Boolean(fileUrl));
   };
-
-  useEffect(() => {
-    setHasUsedAppBefore(getHasUsedAppBefore());
-  }, []);
 
   return (
     <main>

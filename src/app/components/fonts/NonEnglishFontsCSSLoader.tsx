@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useClientValue } from "lib/use-client-value";
 import dynamic from "next/dynamic";
 import { getAllFontFamiliesToLoad } from "components/fonts/lib";
 
@@ -12,13 +12,10 @@ const FontsZhCSR = dynamic(() => import("components/fonts/FontsZh"), {
  * Reference: https://prawira.medium.com/react-conditional-import-conditional-css-import-110cc58e0da6
  */
 export const NonEnglishFontsCSSLazyLoader = () => {
-  const [shouldLoadFontsZh, setShouldLoadFontsZh] = useState(false);
-
-  useEffect(() => {
-    if (getAllFontFamiliesToLoad().includes("NotoSansSC")) {
-      setShouldLoadFontsZh(true);
-    }
-  }, []);
+  const shouldLoadFontsZh = useClientValue(
+    () => getAllFontFamiliesToLoad().includes("NotoSansSC"),
+    false
+  );
 
   return <>{shouldLoadFontsZh && <FontsZhCSR />}</>;
 };

@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useClientValue } from "lib/use-client-value";
 import ContentEditable from "react-contenteditable";
 import { useAutosizeTextareaHeight } from "lib/hooks/useAutosizeTextareaHeight";
 
@@ -81,20 +81,18 @@ export const Textarea = <T extends string>({
   );
 };
 
+const isFirefoxOrSafari = () => {
+  const isFirefox = navigator.userAgent.includes("Firefox");
+  const isSafari =
+    navigator.userAgent.includes("Safari") &&
+    !navigator.userAgent.includes("Chrome"); // Note that Chrome also includes Safari in its userAgent
+  return isFirefox || isSafari;
+};
+
 export const BulletListTextarea = <T extends string>(
   props: InputProps<T, string[]> & { showBulletPoints?: boolean }
 ) => {
-  const [showFallback, setShowFallback] = useState(false);
-
-  useEffect(() => {
-    const isFirefox = navigator.userAgent.includes("Firefox");
-    const isSafari =
-      navigator.userAgent.includes("Safari") &&
-      !navigator.userAgent.includes("Chrome"); // Note that Chrome also includes Safari in its userAgent
-    if (isFirefox || isSafari) {
-      setShowFallback(true);
-    }
-  }, []);
+  const showFallback = useClientValue(isFirefoxOrSafari, false);
 
   if (showFallback) {
     return <BulletListTextareaFallback {...props} />;
