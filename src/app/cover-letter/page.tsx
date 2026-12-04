@@ -16,6 +16,7 @@ import { useAppDispatch, useAppSelector } from "lib/redux/hooks";
 import { changeSettings, selectSettings } from "lib/redux/settingsSlice";
 import { FlexboxSpacer } from "components/FlexboxSpacer";
 import { cx } from "lib/cx";
+import { EditorLayout } from "components/EditorLayout";
 
 const LookForm = () => {
   const settings = useAppSelector(selectSettings);
@@ -40,13 +41,13 @@ const CoverLetterEditor = () => {
   return (
     <div
       className={cx(
-        "flex justify-center scrollbar-thin scrollbar-track-gray-100 md:h-[calc(100vh-var(--top-nav-bar-height))] md:justify-end md:overflow-y-scroll",
+        "flex justify-center scrollbar-thin scrollbar-track-gray-100 lg:h-[calc(100dvh-var(--top-nav-bar-height))] lg:justify-end lg:overflow-y-scroll",
         isHover ? "scrollbar-thumb-gray-200" : "scrollbar-thumb-gray-100"
       )}
       onMouseOver={() => setIsHover(true)}
       onMouseLeave={() => setIsHover(false)}
     >
-      <section className="flex w-full max-w-2xl flex-col gap-8 p-[var(--resume-padding)]">
+      <section className="flex w-full min-w-0 max-w-2xl flex-col gap-8 p-[var(--resume-padding)]">
         <div>
           <h1 className="text-2xl font-bold">Cover letter</h1>
           <p className="mt-2 text-pencil">
@@ -58,7 +59,7 @@ const CoverLetterEditor = () => {
         <LookForm />
         <br />
       </section>
-      <FlexboxSpacer maxWidth={50} className="hidden md:block" />
+      <FlexboxSpacer maxWidth={50} className="hidden lg:block" />
     </div>
   );
 };
@@ -66,16 +67,7 @@ const CoverLetterEditor = () => {
 export default function CoverLetterPage() {
   return (
     <Provider store={store}>
-      <main className="relative h-full w-full overflow-hidden bg-desk">
-        <div className="grid grid-cols-3 md:grid-cols-6">
-          <div className="col-span-3">
-            <CoverLetterEditor />
-          </div>
-          <div className="col-span-3">
-            <CoverLetterPreview />
-          </div>
-        </div>
-      </main>
+      <EditorLayout form={<CoverLetterEditor />} preview={<CoverLetterPreview />} />
     </Provider>
   );
 }

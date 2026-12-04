@@ -48,7 +48,7 @@ const ControlBar = ({
   };
 
   return (
-    <div className="sticky bottom-0 left-0 right-0 flex h-[var(--resume-control-bar-height)] items-center justify-end gap-2 border-t border-rule bg-paper px-[var(--resume-padding)] text-sm text-pencil">
+    <div className="sticky bottom-0 left-0 right-0 flex w-0 min-w-full h-[var(--resume-control-bar-height)] items-center justify-end gap-2 border-t border-rule bg-paper px-[var(--resume-padding)] text-sm text-pencil">
       <span className="sr-only" aria-live="polite">{copied}</span>
       <button type="button" className="btn-secondary" onClick={copy} title="Copy the letter as plain text, for application forms">
         {copied === "Copied" ? (
@@ -90,10 +90,10 @@ export const CoverLetterPreview = () => {
   useRegisterReactPDFHyphenationCallback(settings.fontFamily);
 
   return (
-    <div className="relative flex justify-center md:justify-start">
-      <FlexboxSpacer maxWidth={50} className="hidden md:block" />
+    <div className="relative flex justify-center lg:justify-start">
+      <FlexboxSpacer maxWidth={50} className="hidden lg:block" />
       <div className="relative bg-[#090E1A]">
-        <section className="h-[calc(100vh-var(--top-nav-bar-height)-var(--resume-control-bar-height))] overflow-hidden md:p-[var(--resume-padding)]">
+        <section className="h-[calc(100dvh-var(--top-nav-bar-height)-var(--resume-control-bar-height)-var(--mobile-pane-bar-height))] overflow-auto p-3 lg:h-[calc(100dvh-var(--top-nav-bar-height)-var(--resume-control-bar-height))] lg:overflow-hidden lg:p-[var(--resume-padding)]">
           <ResumeIframeCSR documentSize={settings.documentSize} scale={scale}>
             <CoverLetterPDF profile={profile} letter={letter} settings={settings} />
           </ResumeIframeCSR>

@@ -34,7 +34,7 @@ export const ProfileForm = () => {
         />
         <Input
           label="Email"
-          labelClassName="col-span-4"
+          labelClassName="col-span-full sm:col-span-4"
           name="email"
           placeholder="hello@khanacademy.org"
           value={email}
@@ -42,7 +42,7 @@ export const ProfileForm = () => {
         />
         <Input
           label="Phone"
-          labelClassName="col-span-2"
+          labelClassName="col-span-full sm:col-span-2"
           name="phone"
           placeholder="(123)456-7890"
           value={phone}
@@ -50,7 +50,7 @@ export const ProfileForm = () => {
         />
         <Input
           label="Websites"
-          labelClassName="col-span-4"
+          labelClassName="col-span-full sm:col-span-4"
           name="url"
           placeholder="linkedin.com/in/khanacademy, github.com/khan"
           value={url}
@@ -58,7 +58,7 @@ export const ProfileForm = () => {
         />
         <Input
           label="Location"
-          labelClassName="col-span-2"
+          labelClassName="col-span-full sm:col-span-2"
           name="location"
           placeholder="NYC, NY"
           value={location}

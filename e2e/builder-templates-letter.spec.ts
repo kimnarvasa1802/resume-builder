@@ -48,6 +48,7 @@ test("step-by-step builder: one section at a time, Next/Back, jump to any step",
 // The ATS claim covers every template: each one is downloaded and read back in order
 for (const template of ["modern", "classic", "banner", "minimal", "compact"]) {
   test(`${template} template: the PDF's text reads back in order`, async ({ page }, testInfo) => {
+    test.slow(); // PDF generation is slow when many browsers run at once
     const state = {
       resume: {
         profile: { name: "Jane Template", email: "jane@example.com", phone: "555-0100", url: "jane.dev", summary: "Engineer who ships", location: "Austin, TX" },

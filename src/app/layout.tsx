@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next";
 import { SITE_URL } from "lib/constants";
 import { OG_IMAGE } from "lib/seo";
 import { TopNavBar } from "components/TopNavBar";
+import { Footer } from "components/Footer";
 import { Libre_Caslon_Text, Public_Sans } from "next/font/google";
 
 // Self-hosted at build time by next/font (no requests to Google at runtime)
@@ -57,6 +58,7 @@ export default function RootLayout({
       <body>
         <TopNavBar />
         {children}
+        <Footer />
       </body>
     </html>
   );

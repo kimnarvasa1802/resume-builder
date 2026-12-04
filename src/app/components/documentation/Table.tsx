@@ -16,6 +16,8 @@ export const Table = ({
   const tableHeader = table[0];
   const tableBody = table.slice(1);
   return (
+    // Scrolls sideways on narrow phones instead of widening the page (focusable for keyboard users)
+    <div className="max-w-full overflow-x-auto" tabIndex={0}>
     <table
       className={cx("w-full divide-y border text-sm text-ink", className)}
     >
@@ -54,5 +56,6 @@ export const Table = ({
         ))}
       </tbody>
     </table>
+    </div>
   );
 };

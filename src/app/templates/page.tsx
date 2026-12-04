@@ -5,6 +5,8 @@ import { TEMPLATES } from "components/Resume/ResumePDF/template";
 import { THEME_COLORS } from "components/ResumeForm/ThemeForm/constants";
 import { TemplatePreview } from "components/TemplatePreview";
 import { saveTemplateChoice } from "lib/redux/local-storage";
+import { useClientValue } from "lib/use-client-value";
+import { LETTER_WIDTH_PX } from "lib/constants";
 
 // Start on a bright color so the differences between templates are easy to see
 const GALLERY_START_COLOR = "#0ea5e9";
@@ -12,6 +14,8 @@ const GALLERY_START_COLOR = "#0ea5e9";
 export default function Templates() {
   const router = useRouter();
   const [color, setColor] = useState(GALLERY_START_COLOR);
+  // Thumbnails shrink on very small phones so they never run off the screen
+  const scale = useClientValue(() => Math.min(0.4, (window.innerWidth - 50) / LETTER_WIDTH_PX), 0.4);
   // Only a color the user actually picked here replaces the resume's own color
   const [pickedColor, setPickedColor] = useState(false);
 
@@ -60,7 +64,7 @@ export default function Templates() {
               className="paper group block w-fit self-start overflow-hidden text-left transition-transform hover:-translate-y-1 focus-visible:-translate-y-1"
               aria-label={`Use the ${t.name} template`}
             >
-              <TemplatePreview template={t.id} themeColor={color} scale={0.4} />
+              <TemplatePreview template={t.id} themeColor={color} scale={scale} />
             </button>
             <h2 className="mt-5 text-xl font-bold">{t.name}</h2>
             <p className="mt-1 flex-1 leading-relaxed text-pencil">{t.description}</p>

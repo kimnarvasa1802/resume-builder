@@ -1,6 +1,8 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
+import { useShowPane } from "components/EditorLayout";
+import { KOFI_URL } from "lib/constants";
 import {
   useAppSelector,
   useSaveStateToLocalStorageOnChange,
@@ -49,6 +51,34 @@ const readView = (): View => {
   }
 };
 
+const ReadyCard = () => {
+  const showPane = useShowPane();
+  return (
+    <div className="paper p-6">
+      <p className="font-semibold text-ink">Ready?</p>
+      <p className="mt-1 text-pencil">
+        Use <span className="font-semibold text-ink">Download Resume</span> under the preview.
+        Then write a cover letter in the same style.
+      </p>
+      <div className="mt-4 flex flex-wrap gap-3">
+        <button type="button" className="btn-primary !px-4 !py-1.5 text-sm lg:hidden" onClick={() => showPane("preview")}>
+          Preview & download
+        </button>
+        <Link href="/cover-letter" className="btn-secondary">
+          Write a cover letter
+        </Link>
+      </div>
+      <p className="mt-5 border-t border-rule pt-4 text-sm text-pencil">
+        This builder is free with no ads.{" "}
+        <a href={KOFI_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#FFB3B3] underline underline-offset-2 hover:text-ink">
+          Buy me a coffee on Ko-fi
+        </a>{" "}
+        if it helped.
+      </p>
+    </div>
+  );
+};
+
 export const ResumeForm = () => {
   useSetInitialStore();
   useSaveStateToLocalStorageOnChange();
@@ -84,16 +114,7 @@ export const ResumeForm = () => {
         <>
           <ResumeCheckForm />
           <JobMatchForm />
-          <div className="paper p-6">
-            <p className="font-semibold text-ink">Ready?</p>
-            <p className="mt-1 text-pencil">
-              Use <span className="font-semibold text-ink">Download Resume</span> under the
-              preview. Then write a cover letter in the same style.
-            </p>
-            <Link href="/cover-letter" className="btn-secondary mt-4">
-              Write a cover letter
-            </Link>
-          </div>
+          <ReadyCard />
         </>
       ),
     },
@@ -102,13 +123,13 @@ export const ResumeForm = () => {
   return (
     <div
       className={cx(
-        "flex justify-center scrollbar-thin scrollbar-track-gray-100 md:h-[calc(100vh-var(--top-nav-bar-height))] md:justify-end md:overflow-y-scroll",
+        "flex justify-center scrollbar-thin scrollbar-track-gray-100 lg:h-[calc(100dvh-var(--top-nav-bar-height))] lg:justify-end lg:overflow-y-scroll",
         isHover ? "scrollbar-thumb-gray-200" : "scrollbar-thumb-gray-100"
       )}
       onMouseOver={() => setIsHover(true)}
       onMouseLeave={() => setIsHover(false)}
     >
-      <section className="flex w-full max-w-2xl flex-col gap-8 p-[var(--resume-padding)]">
+      <section className="flex w-full min-w-0 max-w-2xl flex-col gap-8 p-[var(--resume-padding)]">
         <h1 className="sr-only">Resume builder</h1>
         <EditToolbar />
         <div
@@ -156,7 +177,7 @@ export const ResumeForm = () => {
         )}
         <br />
       </section>
-      <FlexboxSpacer maxWidth={50} className="hidden md:block" />
+      <FlexboxSpacer maxWidth={50} className="hidden lg:block" />
     </div>
   );
 };

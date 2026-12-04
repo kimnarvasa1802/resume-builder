@@ -124,7 +124,7 @@ export const faqJsonLd = {
 };
 
 export const QuestionsAndAnswers = () => (
-  <section className="grid gap-8 border-t border-rule py-16 lg:grid-cols-[1fr_2fr] lg:gap-16 lg:py-20">
+  <section id="faq" className="grid gap-8 border-t border-rule py-16 lg:grid-cols-[1fr_2fr] lg:gap-16 lg:py-20">
     <h2 className="text-3xl font-bold">Questions</h2>
     <div className="max-w-2xl divide-y divide-rule">
       {QAS.map(({ question, answer }) => (

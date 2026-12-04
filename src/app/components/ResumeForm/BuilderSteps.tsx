@@ -38,7 +38,8 @@ export const BuilderSteps = ({
   return (
     <>
       <nav aria-label="Builder steps">
-        <ol className="flex flex-wrap gap-x-1 gap-y-2 text-sm">
+        {/* Phones: one row you can swipe; wider screens: wraps */}
+        <ol className="-mx-1 flex gap-x-1 gap-y-2 overflow-x-auto whitespace-nowrap pb-1 text-sm md:flex-wrap md:overflow-visible">
           {steps.map((s, idx) => (
             <li key={s.id}>
               <button

@@ -77,34 +77,39 @@ const ResumeControlBar = ({
   }, [update, document]);
 
   return (
-    <div className="sticky bottom-0 left-0 right-0 flex h-[var(--resume-control-bar-height)] items-center justify-center border-t border-rule bg-paper px-[var(--resume-padding)] text-sm text-pencil lg:justify-between">
-      <div className="flex items-center gap-2">
-        <MagnifyingGlassIcon className="h-5 w-5" aria-hidden="true" />
-        <input
-          type="range"
-          aria-label="Preview zoom"
-          min={0.5}
-          max={1.5}
-          step={0.01}
-          value={scale}
-          onChange={(e) => {
-            setScaleOnResize(false);
-            setScale(Number(e.target.value));
-          }}
-        />
-        <div className="w-10">{`${Math.round(scale * 100)}%`}</div>
-        <label className="hidden items-center gap-1 lg:flex">
+    <div className="sticky bottom-0 left-0 right-0 flex w-0 min-w-full h-[var(--resume-control-bar-height)] items-center justify-between border-t border-rule bg-paper px-3 text-sm text-pencil lg:px-[var(--resume-padding)]">
+      {/* The left side gives way (clips) before the buttons do, so Download is never pushed off */}
+      <div className="flex min-w-0 flex-1 items-center gap-2 overflow-hidden">
+        {/* Zoom controls: wide screens only; smaller screens fit the page automatically */}
+        <div className="hidden items-center gap-2 xl:flex">
+          <MagnifyingGlassIcon className="h-5 w-5" aria-hidden="true" />
           <input
-            type="checkbox"
-            className="mt-0.5 h-4 w-4"
-            checked={scaleOnResize}
-            onChange={() => setScaleOnResize((prev) => !prev)}
+            type="range"
+            className="w-24 2xl:w-auto"
+            aria-label="Preview zoom"
+            min={0.5}
+            max={1.5}
+            step={0.01}
+            value={scale}
+            onChange={(e) => {
+              setScaleOnResize(false);
+              setScale(Number(e.target.value));
+            }}
           />
-          <span className="select-none">Autoscale</span>
-        </label>
+          <div className="w-10">{`${Math.round(scale * 100)}%`}</div>
+          <label className="hidden items-center gap-1 2xl:flex">
+            <input
+              type="checkbox"
+              className="mt-0.5 h-4 w-4"
+              checked={scaleOnResize}
+              onChange={() => setScaleOnResize((prev) => !prev)}
+            />
+            <span className="select-none">Autoscale</span>
+          </label>
+        </div>
         {pages !== null && (
           <span
-            className="ml-2 whitespace-nowrap text-ink"
+            className="whitespace-nowrap text-ink xl:ml-2"
             data-testid="page-count"
             title={pages > 2 ? "Most recruiters expect one or two pages" : undefined}
           >
@@ -113,7 +118,7 @@ const ResumeControlBar = ({
           </span>
         )}
       </div>
-      <div className="ml-1 flex items-center gap-2 lg:ml-8">
+      <div className="ml-1 flex shrink-0 items-center gap-2 lg:ml-8">
         <span className="sr-only" aria-live="polite">{copyStatus}</span>
         <button
           type="button"

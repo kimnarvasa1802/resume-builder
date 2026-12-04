@@ -48,7 +48,7 @@ export const WorkExperiencesForm = () => {
           >
             <Input
               label="Company"
-              labelClassName="col-span-4"
+              labelClassName="col-span-full sm:col-span-4"
               name="company"
               placeholder="Khan Academy"
               value={company}
@@ -56,7 +56,7 @@ export const WorkExperiencesForm = () => {
             />
             <Input
               label="Location"
-              labelClassName="col-span-2"
+              labelClassName="col-span-full sm:col-span-2"
               name="location"
               placeholder="Remote"
               value={location}
@@ -64,7 +64,7 @@ export const WorkExperiencesForm = () => {
             />
             <Input
               label="Job Title"
-              labelClassName="col-span-4"
+              labelClassName="col-span-full sm:col-span-4"
               name="jobTitle"
               placeholder="Software Engineer"
               value={jobTitle}
@@ -72,7 +72,7 @@ export const WorkExperiencesForm = () => {
             />
             <Input
               label="Date"
-              labelClassName="col-span-2"
+              labelClassName="col-span-full sm:col-span-2"
               name="date"
               placeholder="Jun 2022 - Present"
               value={date}

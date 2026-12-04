@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { A4_HEIGHT_PX, LETTER_HEIGHT_PX } from "lib/constants";
+import { A4_HEIGHT_PX, A4_WIDTH_PX, LETTER_HEIGHT_PX, LETTER_WIDTH_PX } from "lib/constants";
 import { getPxPerRem } from "lib/get-px-per-rem";
 import { CSS_VARIABLES } from "globals-css";
 
@@ -21,6 +21,11 @@ export const useSetDefaultScale = ({
 
   useEffect(() => {
     const getDefaultScale = () => {
+      // Phones and tablets: fit the page to the screen width (the preview pane scrolls down)
+      if (window.innerWidth < 1024) {
+        const widthPx = documentSize === "A4" ? A4_WIDTH_PX : LETTER_WIDTH_PX;
+        return Math.min(1, Math.floor(((window.innerWidth - 24) / widthPx) * 100) / 100);
+      }
       const screenHeightPx = window.innerHeight;
       const PX_PER_REM = getPxPerRem();
       const screenHeightRem = screenHeightPx / PX_PER_REM;

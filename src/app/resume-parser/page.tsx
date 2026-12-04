@@ -55,9 +55,10 @@ export default function ResumeParser() {
   }, [fileUrl]);
 
   return (
-    <main className="h-full w-full overflow-hidden">
-      <div className="grid md:grid-cols-6">
-        <div className="flex justify-center px-2 md:col-span-3 md:h-[calc(100vh-var(--top-nav-bar-height))] md:justify-end">
+    <main className="h-full w-full md:overflow-hidden">
+      <div className="grid grid-cols-1 md:grid-cols-6">
+        {/* Phones rarely show a PDF inside a page, so the PDF column is desktop-only */}
+        <div className="hidden justify-center px-2 md:col-span-3 md:flex md:h-[calc(100dvh-var(--top-nav-bar-height))] md:justify-end">
           <section className="mt-5 grow px-4 md:max-w-[600px] md:px-0">
             <div className="aspect-h-[9.5] aspect-w-7">
               <iframe src={`${fileUrl}#navpanes=0`} className="h-full w-full" />
@@ -65,9 +66,9 @@ export default function ResumeParser() {
           </section>
           <FlexboxSpacer maxWidth={45} className="hidden md:block" />
         </div>
-        <div className="flex px-6 text-ink md:col-span-3 md:h-[calc(100vh-var(--top-nav-bar-height))] md:overflow-y-scroll">
+        <div className="flex min-w-0 px-6 text-ink md:col-span-3 md:h-[calc(100dvh-var(--top-nav-bar-height))] md:overflow-y-scroll">
           <FlexboxSpacer maxWidth={45} className="hidden md:block" />
-          <section className="max-w-[600px] grow">
+          <section className="min-w-0 max-w-[600px] grow">
             <Heading className="text-primary !mt-4">
               Resume Parser Playground
             </Heading>
@@ -100,6 +101,14 @@ export default function ResumeParser() {
                 </article>
               ))}
             </div>
+            <a
+              href={fileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-block text-sm font-medium text-ink underline underline-offset-4 md:hidden"
+            >
+              Open the selected PDF
+            </a>
             <Paragraph>
               You can also{" "}
               <span className="font-semibold">add your resume below</span> to

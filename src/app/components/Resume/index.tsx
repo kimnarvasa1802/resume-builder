@@ -32,11 +32,11 @@ export const Resume = () => {
   return (
     <>
       <NonEnglishFontsCSSLazyLoader />
-      <div className="relative flex justify-center md:justify-start">
-        <FlexboxSpacer maxWidth={50} className="hidden md:block" />
+      <div className="relative flex justify-center lg:justify-start">
+        <FlexboxSpacer maxWidth={50} className="hidden lg:block" />
         {/* A slightly darker desk under the page, so it reads as a printed sheet */}
         <div className="relative bg-[#090E1A]">
-          <section className="h-[calc(100vh-var(--top-nav-bar-height)-var(--resume-control-bar-height))] overflow-hidden md:p-[var(--resume-padding)]">
+          <section className="h-[calc(100dvh-var(--top-nav-bar-height)-var(--resume-control-bar-height)-var(--mobile-pane-bar-height))] overflow-auto p-3 lg:h-[calc(100dvh-var(--top-nav-bar-height)-var(--resume-control-bar-height))] lg:overflow-hidden lg:p-[var(--resume-padding)]">
             <ResumeIframeCSR
               documentSize={settings.documentSize}
               scale={scale}

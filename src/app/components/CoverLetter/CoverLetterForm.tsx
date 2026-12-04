@@ -29,7 +29,7 @@ export const CoverLetterForm = () => {
       <div className="grid grid-cols-6 gap-3">
         <Input
           label="Job title"
-          labelClassName="col-span-3"
+          labelClassName="col-span-full sm:col-span-3"
           name="jobTitle"
           placeholder="Frontend Developer"
           value={letter.jobTitle}
@@ -37,7 +37,7 @@ export const CoverLetterForm = () => {
         />
         <Input
           label="Company"
-          labelClassName="col-span-3"
+          labelClassName="col-span-full sm:col-span-3"
           name="company"
           placeholder="Acme Corp"
           value={letter.company}
@@ -45,13 +45,13 @@ export const CoverLetterForm = () => {
         />
         <Input
           label="Hiring manager (optional)"
-          labelClassName="col-span-3"
+          labelClassName="col-span-full sm:col-span-3"
           name="recipient"
           placeholder="Jordan Lee"
           value={letter.recipient}
           onChange={change}
         />
-        <div className="col-span-3">
+        <div className="col-span-full sm:col-span-3">
           <Input
             label="Date"
             name="date"
@@ -93,7 +93,7 @@ export const CoverLetterForm = () => {
         </div>
         <Input
           label="Closing"
-          labelClassName="col-span-3"
+          labelClassName="col-span-full sm:col-span-3"
           name="closing"
           placeholder="Sincerely,"
           value={letter.closing}

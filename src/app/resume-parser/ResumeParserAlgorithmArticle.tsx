@@ -163,7 +163,7 @@ export const ResumeParserAlgorithmArticle = ({
                         </mrow>
                     </math>`,
           }}
-          className="my-2 block text-left text-base"
+          className="my-2 block max-w-full overflow-x-auto text-left text-base"
         />
         The average typical character width is calculated by dividing the sum of
         all text items' widths by the total number characters of the text items

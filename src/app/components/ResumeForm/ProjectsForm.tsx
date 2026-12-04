@@ -43,7 +43,7 @@ export const ProjectsForm = () => {
               placeholder="OpenResume"
               value={project}
               onChange={handleProjectChange}
-              labelClassName="col-span-4"
+              labelClassName="col-span-full sm:col-span-4"
             />
             <Input
               name="date"
@@ -51,7 +51,7 @@ export const ProjectsForm = () => {
               placeholder="Winter 2022"
               value={date}
               onChange={handleProjectChange}
-              labelClassName="col-span-2"
+              labelClassName="col-span-full sm:col-span-2"
             />
             <BulletListTextarea
               name="descriptions"

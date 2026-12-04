@@ -16,3 +16,7 @@ export const A4_HEIGHT_PX = A4_HEIGHT_PT * PX_PER_PT;
 export const DEBUG_RESUME_PDF_FLAG: true | undefined = undefined; // use undefined to disable to deal with a weird error message
 
 export const SITE_URL = "https://resume.kimpose.com";
+
+export const GITHUB_URL = "https://github.com/kimnarvasa1802/resume-builder";
+export const KOFI_URL = "https://ko-fi.com/kimgabriel";
+export const AUTHOR_URL = "https://portfolio.kimpose.com";

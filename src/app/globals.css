@@ -14,6 +14,9 @@
   h3 {
     @apply font-display;
   }
+  html {
+    scroll-padding-top: calc(var(--top-nav-bar-height) + 1rem); /* anchors land below the sticky header */
+  }
   :focus-visible {
     @apply outline outline-2 outline-offset-2 outline-ink;
   }
@@ -26,6 +29,10 @@
   }
   .btn-secondary {
     @apply inline-flex items-center gap-1.5 rounded-[3px] border border-ink/30 bg-paper px-3 py-1 text-sm font-medium text-ink hover:border-ink;
+  }
+  /* Donation link: warm, but quieter than the main yellow action */
+  .btn-kofi {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-[#FF8A8A]/50 bg-[#FF8A8A]/10 px-3.5 py-1.5 text-sm font-semibold text-[#FFB3B3] transition-colors hover:border-[#FF8A8A] hover:bg-[#FF8A8A]/20 hover:text-ink;
   }
   /* Text that looks swiped with a highlighter (slightly ragged ends) */
   .marker {
@@ -74,4 +81,5 @@
   --top-nav-bar-height: 3.5rem;
   --resume-control-bar-height: 3rem;
   --resume-padding: 1.5rem;
+  --mobile-pane-bar-height: 3.25rem; /* Edit / Preview switch on phones */
 }
