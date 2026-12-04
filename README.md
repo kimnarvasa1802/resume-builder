@@ -1,75 +1,72 @@
 # Resume Builder
 
-> Based on [OpenResume](https://github.com/xitanggg/open-resume) by Xitang Zhao, licensed under AGPL-3.0. This project is being modernized and extended; the original README follows.
+A free, private resume builder that runs entirely in your browser. It makes PDFs that hiring software (ATS) can read, imports and exports the [JSON Resume](https://jsonresume.org) format, and shows which keywords from a job post your resume is missing.
 
-# OpenResume
+It is a revived and extended version of [OpenResume](https://github.com/xitanggg/open-resume) (9k ⭐), which stopped being updated in October 2024 with 149 open issues. I brought it up to date, fixed its most-requested issues, added features, and put automated tests and CI around it.
 
-OpenResume is a powerful open-source resume builder and resume parser.
+**Live:** https://resume.kimpose.com
 
-The goal of OpenResume is to provide everyone with free access to a modern professional resume design and enable anyone to apply for jobs with confidence.
+![Builder with live PDF preview](docs/builder.png)
 
-Official site: [https://open-resume.com](https://open-resume.com)
+## What I changed
 
-## ⚒️ Resume Builder
+| | OpenResume (Oct 2024) | This version |
+|---|---|---|
+| Framework | Next.js 13.4, React 18 | Next.js 16, React 19 (static export) |
+| PDF libraries | pdfjs 3, React-pdf 3 | pdfjs 6, React-pdf 4 |
+| Known vulnerabilities (`npm audit`, shipped code) | 36 (6 critical), incl. CVE-2024-4367 in the PDF reader | **0** |
+| Tests | 7 unit tests | 31 unit + 15 browser (Playwright) tests, run on every push |
+| Accessibility | Not checked | axe (WCAG 2.1 AA) passes on every page; keyboard-only section reordering tested |
+| Lint | ESLint 8 | ESLint 9 with React Compiler rules, 0 problems |
 
-OpenResume's resume builder allows user to create a modern professional resume easily.
+### Fixed upstream issues
+- **#18, #12 JSON Resume import/export** (most requested, 14 👍). Export with one click and import into any JSON Resume tool, or bring a `resume.json` in. Certificates, awards, languages and other sections go into the custom section (**#1**, **#113**).
+- **#13, #65, #132 Multi-page layout** (10 👍). Pages 2+ used to start at the paper edge, and jobs were split across pages. Now every page has margins, a job never splits, and headings never sit alone at the bottom.
+- **#145 Parser can't read the builder's PDFs.** Covered by a round-trip test: build → download → parse.
+- **#33** Location per job · **#124** Several websites · **#81** Any grade format (GPA, CGPA, "First Class") · **#17** A second template.
 
-![Resume Builder Demo](https://i.ibb.co/jzcrrt8/resume-builder-demo-optimize.gif)
+### New features
+- **Match a job description.** Paste a job post and see a match score with found and missing keywords. It runs in the browser with no AI and no network calls, and keeps tech names intact (C++, Node.js, CI/CD).
+- **Classic template.** Black and white, centered name, underlined headings, still single column.
 
-It has 5 Core Features:
-| <div style="width:285px">**Feature**</div> | **Description** |
+| Job description match | Classic template |
 |---|---|
-| **1. Real Time UI Update** | The resume PDF is updated in real time as you enter your resume information, so you can easily see the final output. |
-| **2. Modern Professional Resume Design** | The resume PDF is a modern professional design that adheres to U.S. best practices and is ATS friendly to top ATS platforms such as Greenhouse and Lever. It automatically formats fonts, sizes, margins, bullet points to ensure consistency and avoid human errors. |
-| **3. Privacy Focus** | The app only runs locally on your browser, meaning no sign up is required and no data ever leaves your browser, so it gives you peace of mind on your personal data. (Fun fact: Running only locally means the app still works even if you disconnect the internet.) |
-| **4. Import From Existing Resume PDF** | If you already have an existing resume PDF, you have the option to import it directly, so you can update your resume design to a modern professional design in literally a few seconds. |
-| **5. Successful Track Record** | OpenResume users have landed interviews and offers from top companies, such as Dropbox, Google, Meta to name a few. It has been proven to work and liken by recruiters and hiring managers. |
+| ![Job match](docs/job-match.png) | ![Classic template](docs/classic-template.png) |
 
-## 🔍 Resume Parser
+### Bugs found along the way
+- After the pdfjs upgrade the parser crashed (font names are no longer included by default).
+- On the parser page, the built-in example could finish loading after your upload and overwrite your results.
+- Images were broken on static hosting (no image optimizer).
 
-OpenResume’s second component is the resume parser. For those who have an existing resume, the resume parser can help test and confirm its ATS readability.
+## How it's tested
+- **The ATS claim is tested, not assumed:** a Playwright test types a resume into the builder, downloads the PDF, extracts its text with pdfjs and checks that every field is there in reading order. It then uploads the same PDF to the app's parser and checks the parsed fields.
+- A 3-page resume test checks the margins of every page and that no job is split.
+- JSON Resume: unit tests for the date and field mapping, a lossless round trip, the official jsonresume sample file, and untrusted input (wrong types, oversized files).
+- axe accessibility checks on all pages; keyboard-only reordering.
+- GitHub Actions: lint → unit tests → build (type-checks) → browser tests.
 
-![Resume Parser Demo](https://i.ibb.co/JvSVwNk/resume-parser-demo-optimize.gif)
+## Privacy
+There are no accounts and no server. Your resume lives in your browser's local storage, and uploaded PDFs and pasted job posts never leave your browser.
 
-You can learn more about the resume parser algorithm in the ["Resume Parser Algorithm Deep Dive" section](https://open-resume.com/resume-parser).
+## Run it locally
+```bash
+npm install
+npm run dev          # http://localhost:3000
+npm run test:ci      # unit tests
+npm run build && npm run test:e2e   # browser tests (uses your installed Google Chrome)
+```
 
-## 📚 Tech Stack
+## Deploy
+The build is a static site in `out/`, hosted on Cloudflare Pages:
+```bash
+npm run build
+npx wrangler pages deploy out --project-name resume-builder
+```
 
-| <div style="width:140px">**Category**</div> | <div style="width:100px">**Choice**</div> | **Descriptions** |
-|---|---|---|
-| **Language** | [TypeScript](https://github.com/microsoft/TypeScript) | TypeScript is JavaScript with static type checking and helps catch many silly bugs at code time. |
-| **UI Library** | [React](https://github.com/facebook/react) | React’s declarative syntax and component-based architecture make it simple to develop reactive reusable components. |
-| **State Management** | [Redux Toolkit](https://github.com/reduxjs/redux-toolkit) | Redux toolkit reduces the boilerplate to set up and update a central redux store, which is used in managing the complex resume state. |
-| **CSS Framework** | [Tailwind CSS](https://github.com/tailwindlabs/tailwindcss) | Tailwind speeds up development by providing helpful css utilities and removing the need to context switch between tsx and css files. |
-| **Web Framework** | [NextJS 13](https://github.com/vercel/next.js) | Next.js supports static site generation and helps build efficient React webpages that support SEO. |
-| **PDF Reader** | [PDF.js](https://github.com/mozilla/pdf.js) | PDF.js reads content from PDF files and is used by the resume parser at its first step to read a resume PDF’s content. |
-| **PDF Renderer** | [React-pdf](https://github.com/diegomura/react-pdf) | React-pdf creates PDF files and is used by the resume builder to create a downloadable PDF file. |
+## Tech
+Next.js 16 · React 19 · TypeScript · Redux Toolkit · Tailwind CSS · React-pdf · PDF.js · Jest · Playwright · axe-core · GitHub Actions · Cloudflare Pages
 
-## 📁 Project Structure
+## Credits and license
+Based on [OpenResume](https://github.com/xitanggg/open-resume) by [Xitang Zhao](https://github.com/xitanggg), designed by [Zhigang Wen](https://www.linkedin.com/in/imzhi). The original README is in [docs/ORIGINAL_README.md](docs/ORIGINAL_README.md). This project is not affiliated with the original authors.
 
-OpenResume is created with the NextJS web framework and follows its project structure. The source code can be found in `src/app`. There are a total of 4 page routes as shown in the table below. (Code path is relative to `src/app`)
-
-| <div style="width:115px">**Page Route**</div> | **Code Path** | **Description** |
-|---|---|---|
-| / | /page.tsx | Home page that contains hero, auto typing resume, steps, testimonials, logo cloud, etc |
-| /resume-import | /resume-import/page.tsx | Resume import page, where you can choose to import data from an existing resume PDF. The main component used is `ResumeDropzone` (`/components/ResumeDropzone.tsx`) |
-| /resume-builder | /resume-builder/page.tsx | Resume builder page to build and download a resume PDF. The main components used are `ResumeForm` (`/components/ResumeForm`) and `Resume` (`/components/Resume`) |
-| /resume-parser | /resume-parser/page.tsx | Resume parser page to test a resume’s AST readability. The main library util used is `parseResumeFromPdf` (`/lib/parse-resume-from-pdf`) |
-
-## 💻 Local Development
-
-### Method 1: npm
-
-1. Download the repo `git clone https://github.com/xitanggg/open-resume.git`
-2. Change the directory `cd open-resume`
-3. Install the dependency `npm install`
-4. Start a development server `npm run dev`
-5. Open your browser and visit [http://localhost:3000](http://localhost:3000) to see OpenResume live
-
-### Method 2: Docker
-
-1. Download the repo `git clone https://github.com/xitanggg/open-resume.git`
-2. Change the directory `cd open-resume`
-3. Build the container `docker build -t open-resume .`
-4. Start the container `docker run -p 3000:3000 open-resume`
-5. Open your browser and visit [http://localhost:3000](http://localhost:3000) to see OpenResume live
+Licensed under [AGPL-3.0](LICENSE), like the original. Maintained by [Kim Gabriel](https://portfolio.kimpose.com).
