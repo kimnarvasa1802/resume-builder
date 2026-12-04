@@ -67,3 +67,11 @@ The state of OpenResume as inherited (upstream commit `4f8255a`, 2024-10-29), re
 - Next 16 static export: link prefetches request `/<route>/__next.<route>.__PAGE__.txt` but the export writes `/<route>/__next.<route>/__PAGE__.txt`, so prefetches 404. Navigation still works (full page fetch). Recheck after the next Next.js release or on Cloudflare Pages.
 - Tailwind stays on 3.4; v4 is a separate migration with no user benefit. Do it only if needed.
 - Not deployed yet: Cloudflare Pages needs your account (`npx wrangler pages deploy out`).
+
+# M2 tests and CI (2026-12-04)
+- `npm run test:e2e` (Playwright, installed Chrome, against the static `out/` export via `e2e/serve.mjs`):
+  - all 4 pages load with no page errors;
+  - a resume typed into the builder downloads as a PDF whose text layer has name, email, company, job title, school and degree **in reading order** (the ATS claim, now tested);
+  - the app's parser reads that PDF back (name, email, company, job title, school), so upstream **#145 does not reproduce** for a basic one-column resume.
+- **Bug found and fixed:** on `/resume-parser`, the built-in example still parsing could finish after the user's upload and overwrite their result. The effect now ignores stale results.
+- GitHub Actions (`.github/workflows/ci.yml`): lint → unit tests → build (also type-checks) → e2e, on every push and PR. Green.
