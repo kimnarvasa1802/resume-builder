@@ -1,0 +1,11 @@
+// Cloudflare Workers config: serves the static export in out/ (built by `npm run build`).
+{
+  "name": "resume-builder",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    // /resume-builder serves resume-builder.html, like the local e2e server
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
