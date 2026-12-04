@@ -1,16 +1,16 @@
 // A real sequence, so the steps are numbered
 const STEPS = [
   {
-    title: "Start fresh or import",
-    text: "Import a PDF or a JSON Resume file, or start from a blank page.",
+    title: "Pick a template",
+    text: "Choose one of five designs and a color. You can switch at any time, and your text stays put.",
   },
   {
-    title: "Edit and preview",
-    text: "The PDF updates as you type. Paste a job post to see which keywords you're missing.",
+    title: "Fill it in, step by step",
+    text: "Contact, experience, education, skills: one section at a time, with the PDF updating as you type. Or import a PDF or JSON Resume file.",
   },
   {
-    title: "Download",
-    text: "Get a PDF with real, selectable text, ready to upload to any job site.",
+    title: "Check and download",
+    text: "Fix what the checker finds, match a job post's keywords, then download a PDF with real, selectable text.",
   },
 ];
 

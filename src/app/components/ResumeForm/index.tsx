@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
 import {
   useAppSelector,
   useSaveStateToLocalStorageOnChange,
@@ -16,7 +17,9 @@ import { CustomForm } from "components/ResumeForm/CustomForm";
 import { JobMatchForm } from "components/ResumeForm/JobMatchForm";
 import { ResumeCheckForm } from "components/ResumeForm/ResumeCheckForm";
 import { EditToolbar } from "components/ResumeForm/EditToolbar";
+import { BuilderSteps, type BuilderStep } from "components/ResumeForm/BuilderSteps";
 import { FlexboxSpacer } from "components/FlexboxSpacer";
+import { useClientValue } from "lib/use-client-value";
 import { cx } from "lib/cx";
 
 const formTypeToComponent: { [type in ShowForm]: () => React.JSX.Element } = {
@@ -27,12 +30,74 @@ const formTypeToComponent: { [type in ShowForm]: () => React.JSX.Element } = {
   custom: CustomForm,
 };
 
+const FORM_TO_STEP_LABEL: { [type in ShowForm]: string } = {
+  workExperiences: "Experience",
+  educations: "Education",
+  projects: "Projects",
+  skills: "Skills",
+  custom: "Extra",
+};
+
+// A UI preference, not part of the resume, so it has its own key (and isn't undoable)
+const VIEW_KEY = "resume-builder-view";
+type View = "steps" | "all";
+const readView = (): View => {
+  try {
+    return localStorage.getItem(VIEW_KEY) === "all" ? "all" : "steps";
+  } catch {
+    return "steps";
+  }
+};
+
 export const ResumeForm = () => {
   useSetInitialStore();
   useSaveStateToLocalStorageOnChange();
 
   const formsOrder = useAppSelector(selectFormsOrder);
   const [isHover, setIsHover] = useState(false);
+  const savedView = useClientValue(readView, "steps");
+  const [chosenView, setChosenView] = useState<View | null>(null);
+  const view = chosenView ?? savedView;
+  // The current step is kept by id, so reordering sections keeps you on the one you were editing
+  const [stepId, setStepId] = useState("profile");
+
+  const changeView = (next: View) => {
+    setChosenView(next);
+    try {
+      localStorage.setItem(VIEW_KEY, next);
+    } catch {
+      // Private mode: the choice just isn't remembered
+    }
+  };
+
+  const steps: BuilderStep[] = [
+    { id: "profile", label: "Contact", render: () => <ProfileForm /> },
+    ...formsOrder.map((form) => {
+      const Component = formTypeToComponent[form];
+      return { id: form, label: FORM_TO_STEP_LABEL[form], render: () => <Component /> };
+    }),
+    { id: "design", label: "Design", render: () => <ThemeForm /> },
+    {
+      id: "finish",
+      label: "Check & download",
+      render: () => (
+        <>
+          <ResumeCheckForm />
+          <JobMatchForm />
+          <div className="paper p-6">
+            <p className="font-semibold text-ink">Ready?</p>
+            <p className="mt-1 text-pencil">
+              Use <span className="font-semibold text-ink">Download Resume</span> under the
+              preview. Then write a cover letter in the same style.
+            </p>
+            <Link href="/cover-letter" className="btn-secondary mt-4">
+              Write a cover letter
+            </Link>
+          </div>
+        </>
+      ),
+    },
+  ];
 
   return (
     <div
@@ -43,16 +108,52 @@ export const ResumeForm = () => {
       onMouseOver={() => setIsHover(true)}
       onMouseLeave={() => setIsHover(false)}
     >
-      <section className="flex max-w-2xl flex-col gap-8 p-[var(--resume-padding)]">
+      <section className="flex w-full max-w-2xl flex-col gap-8 p-[var(--resume-padding)]">
+        <h1 className="sr-only">Resume builder</h1>
         <EditToolbar />
-        <ResumeCheckForm />
-        <JobMatchForm />
-        <ProfileForm />
-        {formsOrder.map((form) => {
-          const Component = formTypeToComponent[form];
-          return <Component key={form} />;
-        })}
-        <ThemeForm />
+        <div
+          role="group"
+          aria-label="Builder view"
+          className="-mb-4 flex gap-1 self-start rounded-[3px] border border-rule p-0.5 text-sm"
+        >
+          {(
+            [
+              ["steps", "Step by step"],
+              ["all", "All sections"],
+            ] as const
+          ).map(([value, label]) => (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={view === value}
+              onClick={() => changeView(value)}
+              className={cx(
+                "rounded-[2px] px-3 py-1 font-medium",
+                view === value ? "bg-highlight text-onhighlight" : "text-pencil hover:text-ink"
+              )}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        {view === "steps" ? (
+          <BuilderSteps
+            steps={steps}
+            stepIdx={Math.max(0, steps.findIndex((s) => s.id === stepId))}
+            setStepIdx={(idx) => setStepId(steps[idx].id)}
+          />
+        ) : (
+          <>
+            <ResumeCheckForm />
+            <JobMatchForm />
+            <ProfileForm />
+            {formsOrder.map((form) => {
+              const Component = formTypeToComponent[form];
+              return <Component key={form} />;
+            })}
+            <ThemeForm />
+          </>
+        )}
         <br />
       </section>
       <FlexboxSpacer maxWidth={50} className="hidden md:block" />

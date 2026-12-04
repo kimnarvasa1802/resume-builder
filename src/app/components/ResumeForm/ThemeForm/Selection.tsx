@@ -7,6 +7,7 @@ import {
 } from "components/fonts/constants";
 import { getAllFontFamiliesToLoad } from "components/fonts/lib";
 import dynamic from "next/dynamic";
+import { TEMPLATES } from "components/Resume/ResumePDF/template";
 
 const Selection = ({
   selectedColor,
@@ -175,10 +176,7 @@ export const TemplateSelections = ({
   handleSettingsChange: (field: GeneralSetting, value: string) => void;
 }) => (
   <SelectionsWrapper>
-    {[
-      ["modern", "Modern", "(color accents)"],
-      ["classic", "Classic", "(black & white)"],
-    ].map(([value, name, note]) => (
+    {TEMPLATES.map(({ id: value, name, note }) => (
       <Selection
         key={value}
         selectedColor={themeColor}

@@ -5,6 +5,8 @@ import { cx } from "lib/cx";
 
 const LINKS = [
   ["/resume-builder", "Builder"],
+  ["/templates", "Templates"],
+  ["/cover-letter", "Cover letter"],
   ["/resume-parser", "Parser"],
 ] as const;
 

@@ -1,4 +1,5 @@
 import type { RootState } from "lib/redux/store";
+import { initialSettings } from "lib/redux/settingsSlice";
 
 // Reference: https://dev.to/igorovic/simplest-way-to-persist-redux-state-to-localstorage-e67
 
@@ -24,3 +25,15 @@ export const saveStateToLocalStorage = (state: RootState) => {
 };
 
 export const getHasUsedAppBefore = () => Boolean(loadStateFromLocalStorage());
+
+/** Pick a template before opening the builder: keeps any saved resume, only changes the template */
+export const saveTemplateChoice = (template: string, themeColor?: string) => {
+  const state = loadStateFromLocalStorage() ?? {};
+  const settings = {
+    ...initialSettings,
+    ...(state.settings ?? {}),
+    template,
+    ...(themeColor && { themeColor }),
+  };
+  saveStateToLocalStorage({ ...state, settings } as RootState);
+};

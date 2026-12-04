@@ -1,5 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 import fs from "node:fs";
+import { openAllSections, pdfText } from "./helpers";
 
 // Fails the test on any uncaught error in the page
 const trackErrors = (page: Page) => {
@@ -8,18 +9,7 @@ const trackErrors = (page: Page) => {
   return errors;
 };
 
-const pdfText = async (file: string) => {
-  const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
-  const pdf = await pdfjs.getDocument({ data: new Uint8Array(fs.readFileSync(file)) }).promise;
-  const parts: string[] = [];
-  for (let i = 1; i <= pdf.numPages; i++) {
-    const { items } = await (await pdf.getPage(i)).getTextContent();
-    for (const item of items) if ("str" in item && item.str.trim()) parts.push(item.str);
-  }
-  return parts.join("\n");
-};
-
-for (const path of ["/", "/resume-builder", "/resume-import", "/resume-parser"]) {
+for (const path of ["/", "/resume-builder", "/resume-import", "/resume-parser", "/templates", "/cover-letter"]) {
   test(`${path} loads without errors`, async ({ page }) => {
     const errors = trackErrors(page);
     const res = await page.goto(path);
@@ -31,7 +21,7 @@ for (const path of ["/", "/resume-builder", "/resume-import", "/resume-parser"])
 
 test("downloaded PDF has real text in reading order, and the parser reads it back", async ({ page }, testInfo) => {
   const errors = trackErrors(page);
-  await page.goto("/resume-builder");
+  await openAllSections(page);
   await page.getByLabel("Name", { exact: true }).fill("Jane Tester");
   await page.getByLabel("Email", { exact: true }).fill("jane.tester@example.com");
   await page.getByLabel("Phone", { exact: true }).fill("(555) 123-4567");
@@ -73,7 +63,7 @@ test("downloaded PDF has real text in reading order, and the parser reads it bac
 });
 
 test("Export JSON, then import it back on a fresh browser", async ({ page, browser }, testInfo) => {
-  await page.goto("/resume-builder");
+  await openAllSections(page);
   await page.getByLabel("Name", { exact: true }).fill("Jane Tester");
   await page.getByLabel("Company", { exact: true }).fill("Acme Corp");
   await page.getByLabel("Date", { exact: true }).first().fill("Jun 2022 - Present");
@@ -90,6 +80,7 @@ test("Export JSON, then import it back on a fresh browser", async ({ page, brows
   await fresh.locator('input[type="file"]').setInputFiles(file);
   await fresh.getByRole("button", { name: /Import and continue/i }).click();
   await fresh.waitForURL("**/resume-builder");
+  await fresh.getByRole("button", { name: "All sections" }).click(); // the builder opens step by step
   await expect(fresh.getByLabel("Name", { exact: true })).toHaveValue("Jane Tester");
   await expect(fresh.getByLabel("Company", { exact: true })).toHaveValue("Acme Corp");
   await expect(fresh.getByLabel("Date", { exact: true }).first()).toHaveValue("Jun 2022 - Present");
@@ -122,7 +113,7 @@ test("multi-page PDF: every page has top and bottom margins, and jobs are not sp
     custom: { descriptions: [] },
   };
   await page.addInitScript((state) => localStorage.setItem("open-resume-state", state), JSON.stringify({ resume }));
-  await page.goto("/resume-builder");
+  await openAllSections(page);
   await expect(page.getByLabel("Name", { exact: true })).toHaveValue("Long Resume");
   await page.waitForTimeout(2000);
   const [download] = await Promise.all([page.waitForEvent("download"), page.getByText("Download Resume").click()]);
@@ -153,7 +144,7 @@ test("multi-page PDF: every page has top and bottom margins, and jobs are not sp
 });
 
 test("job description match shows found and missing keywords, and updates as you type", async ({ page }) => {
-  await page.goto("/resume-builder");
+  await openAllSections(page);
   await page.getByLabel("Name", { exact: true }).fill("Jane Tester");
   await page.getByLabel("Job Title", { exact: true }).fill("React developer");
   await page.getByText("Match a job description").click();
@@ -168,7 +159,7 @@ test("job description match shows found and missing keywords, and updates as you
 });
 
 test("Classic template: selectable, keeps a clean text layer", async ({ page }, testInfo) => {
-  await page.goto("/resume-builder");
+  await openAllSections(page);
   await page.getByLabel("Name", { exact: true }).fill("Jane Classic");
   await page.getByLabel("Company", { exact: true }).fill("Acme Corp");
   const classic = page.getByRole("button", { name: /Classic/ });
@@ -188,7 +179,7 @@ test.describe("Chinese resume (browser language zh-CN)", () => {
   test("the compressed Chinese font (WOFF) renders into a PDF with real text", async ({ page }, testInfo) => {
     const settings = { fontFamily: "NotoSansSC" };
     await page.addInitScript((s) => localStorage.setItem("open-resume-state", s), JSON.stringify({ settings }));
-    await page.goto("/resume-builder");
+    await openAllSections(page);
     await page.getByLabel("Name", { exact: true }).fill("张伟");
     await page.getByLabel("Company", { exact: true }).fill("阿里巴巴");
     await page.waitForTimeout(3000); // ~10 MB font to load

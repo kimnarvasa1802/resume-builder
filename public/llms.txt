@@ -4,7 +4,9 @@
 
 ## Pages
 - [Home](https://resume.kimpose.com/): what it does, how it works, FAQ
-- [Builder](https://resume.kimpose.com/resume-builder): edit a resume with a live PDF preview
+- [Builder](https://resume.kimpose.com/resume-builder): edit a resume step by step (or all sections at once) with a live PDF preview
+- [Templates](https://resume.kimpose.com/templates): five single-column templates (Modern, Classic, Banner, Minimal, Compact) in any color
+- [Cover letter](https://resume.kimpose.com/cover-letter): write a cover letter that matches the resume's template and color
 - [Import](https://resume.kimpose.com/resume-import): import a resume PDF or JSON Resume file, or start from scratch
 - [Resume parser](https://resume.kimpose.com/resume-parser): upload a PDF and see what applicant tracking systems (ATS) can read from it
 
@@ -13,7 +15,8 @@
 - Resume checker: a score and a list of fixes (missing contact details, bullets without numbers, weak verbs, length)
 - Job description match: shows which keywords from a job post the resume has and which are missing
 - Example bullet phrases for common roles
-- Templates: Modern and Classic; Letter and A4; several fonts and colors
+- Templates: Modern, Classic, Banner, Minimal and Compact, all single-column; Letter and A4; several fonts and colors
+- Cover letter builder: same header, template and color as the resume; starts from an example; PDF or plain text
 - Export: PDF, JSON Resume, plain text; import: PDF and JSON Resume
 - Free: no paywall, no watermark, no account
 

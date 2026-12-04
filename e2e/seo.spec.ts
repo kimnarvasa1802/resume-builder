@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-const PAGES = ["/", "/resume-builder", "/resume-import", "/resume-parser"];
+const PAGES = ["/", "/resume-builder", "/resume-import", "/resume-parser", "/templates", "/cover-letter"];
 const SITE = "https://resume.kimpose.com";
 
 for (const path of PAGES) {

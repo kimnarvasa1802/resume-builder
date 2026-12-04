@@ -1,4 +1,4 @@
-import { ClassicTemplateContext } from "components/Resume/ResumePDF/template";
+import { TemplateContext, getTemplate } from "components/Resume/ResumePDF/template";
 import { Page, View, Document } from "@react-pdf/renderer";
 import { styles, spacing } from "components/Resume/ResumePDF/styles";
 import { ResumePDFProfile } from "components/Resume/ResumePDF/ResumePDFProfile";
@@ -48,8 +48,8 @@ export const ResumePDF = ({
     formsOrder,
     showBulletPoints,
   } = settings;
-  const isClassic = settings.template === "classic";
-  const themeColor = isClassic
+  const template = getTemplate(settings.template);
+  const themeColor = !template.colored
     ? DEFAULT_FONT_COLOR
     : settings.themeColor || DEFAULT_FONT_COLOR;
 
@@ -97,7 +97,7 @@ export const ResumePDF = ({
   };
 
   return (
-    <ClassicTemplateContext.Provider value={isClassic}>
+    <TemplateContext.Provider value={template}>
       <Document title={`${name} Resume`} author={name} producer={"Resume Builder (based on OpenResume)"}>
         <Page
           size={documentSize === "A4" ? "A4" : "LETTER"}
@@ -111,7 +111,7 @@ export const ResumePDF = ({
             paddingBottom: spacing[8],
           }}
         >
-          {Boolean(settings.themeColor) && !isClassic && (
+          {Boolean(settings.themeColor) && template.topBar && (
             <View
               style={{
                 position: "absolute",
@@ -142,6 +142,6 @@ export const ResumePDF = ({
         </Page>
       </Document>
       <SuppressResumePDFErrorMessage />
-    </ClassicTemplateContext.Provider>
+    </TemplateContext.Provider>
   );
 };

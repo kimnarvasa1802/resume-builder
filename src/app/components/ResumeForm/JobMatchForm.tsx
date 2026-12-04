@@ -21,9 +21,9 @@ export const JobMatchForm = () => {
       <details>
         <summary className="flex cursor-pointer items-center gap-2 rounded-[3px]">
           <BriefcaseIcon className="h-5 w-5 shrink-0 text-ink/50" aria-hidden="true" />
-          <h1 className="font-display text-xl font-bold text-ink">
+          <h2 className="font-display text-xl font-bold text-ink">
             Match a job description
-          </h1>
+          </h2>
           <span className="text-sm text-pencil">(optional)</span>
         </summary>
         <div className="mt-4 flex flex-col gap-4">

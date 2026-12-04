@@ -11,7 +11,7 @@ import { setSettings } from "lib/redux/settingsSlice";
  */
 type Snapshot = Pick<RootState, "resume" | "settings">;
 type Store = {
-  getState: () => RootState;
+  getState: () => Snapshot;
   subscribe: (listener: () => void) => () => void;
   dispatch: (action: ReturnType<typeof setResume> | ReturnType<typeof setSettings>) => unknown;
 };
@@ -20,7 +20,7 @@ export const GROUP_MS = 1000;
 const MAX_STEPS = 100;
 
 export const createHistory = (store: Store, now: () => number = Date.now) => {
-  const pick = (s: RootState): Snapshot => ({ resume: s.resume, settings: s.settings });
+  const pick = (s: Snapshot): Snapshot => ({ resume: s.resume, settings: s.settings });
   let current = pick(store.getState());
   let past: Snapshot[] = [];
   let future: Snapshot[] = [];

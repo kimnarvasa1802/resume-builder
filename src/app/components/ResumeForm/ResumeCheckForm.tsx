@@ -17,7 +17,7 @@ export const ResumeCheckForm = () => {
       <details>
         <summary className="flex cursor-pointer items-center gap-2 rounded-[3px]">
           <ClipboardDocumentCheckIcon className="h-5 w-5 shrink-0 text-ink/50" aria-hidden="true" />
-          <h1 className="font-display text-xl font-bold text-ink">Check your resume</h1>
+          <h2 className="font-display text-xl font-bold text-ink">Check your resume</h2>
           <span className="ml-auto text-sm font-semibold text-ink" data-testid="resume-score">
             {score}/100
           </span>

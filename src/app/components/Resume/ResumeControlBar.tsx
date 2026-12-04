@@ -127,7 +127,7 @@ const ResumeControlBar = ({
           ) : (
             <ClipboardDocumentIcon className="h-4 w-4" aria-hidden="true" />
           )}
-          <span className="hidden whitespace-nowrap xl:inline" aria-hidden="true">
+          <span className="hidden whitespace-nowrap 2xl:inline" aria-hidden="true">
             Copy text
           </span>
         </button>
@@ -139,7 +139,7 @@ const ResumeControlBar = ({
           title="Save your data as a JSON Resume file to back up or import later"
         >
           <CodeBracketIcon className="h-4 w-4" aria-hidden="true" />
-          <span className="hidden whitespace-nowrap xl:inline" aria-hidden="true">
+          <span className="hidden whitespace-nowrap 2xl:inline" aria-hidden="true">
             Export JSON
           </span>
         </button>

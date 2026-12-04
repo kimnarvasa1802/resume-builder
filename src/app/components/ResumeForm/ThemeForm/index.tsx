@@ -33,9 +33,9 @@ export const ThemeForm = () => {
       <div className="flex flex-col gap-6">
         <div className="flex items-center gap-2">
           <Cog6ToothIcon className="h-6 w-6 text-pencil" aria-hidden="true" />
-          <h1 className="text-lg font-semibold tracking-wide text-ink ">
+          <h2 className="text-lg font-semibold tracking-wide text-ink ">
             Resume Setting
-          </h1>
+          </h2>
         </div>
         <div>
           <InputGroupWrapper label="Template" />

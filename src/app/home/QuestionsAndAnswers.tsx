@@ -47,7 +47,12 @@ export const QAS: QA[] = [
     answer: [
       {
         ul: [
-          ["Edit with a live PDF preview, in a Modern or Classic template, Letter or A4."],
+          ["Edit step by step or all at once, with a live PDF preview, in five templates (Modern, Classic, Banner, Minimal, Compact), any color, Letter or A4."],
+          [
+            "Write a ",
+            { text: "cover letter", href: "/cover-letter" },
+            " that matches your resume's template and color.",
+          ],
           ["Check your resume: a score and a list of fixes, like missing contact details or bullets without numbers."],
           ["Match a job description: see which keywords from a job post your resume has and which it's missing."],
           ["Start bullets from example phrases for common roles, then make them your own."],
@@ -57,6 +62,18 @@ export const QAS: QA[] = [
             " files, and copy a plain-text version for online application forms.",
           ],
           ["Multi-page resumes keep every job together on one page, with proper margins."],
+        ],
+      },
+    ],
+  },
+  {
+    question: "Can I make a cover letter too?",
+    answer: [
+      {
+        p: [
+          "Yes. The ",
+          { text: "cover letter builder", href: "/cover-letter" },
+          " reuses your name and contact details and your resume's template and color, so the two look like a set. Start from an example with [brackets] for your own facts, then download a PDF or copy the text.",
         ],
       },
     ],

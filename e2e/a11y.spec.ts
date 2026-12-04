@@ -1,8 +1,9 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { openAllSections } from "./helpers";
 
 // Automated accessibility check (WCAG 2.1 A/AA rules) on every page
-for (const path of ["/", "/resume-builder", "/resume-import", "/resume-parser"]) {
+for (const path of ["/", "/resume-builder", "/resume-import", "/resume-parser", "/templates", "/cover-letter"]) {
   test(`${path} has no accessibility violations`, async ({ page }) => {
     await page.goto(path);
     await page.waitForLoadState("networkidle");
@@ -18,7 +19,7 @@ for (const path of ["/", "/resume-builder", "/resume-import", "/resume-parser"])
 }
 
 test("sections can be reordered with the keyboard only", async ({ page }) => {
-  await page.goto("/resume-builder");
+  await openAllSections(page);
   const headings = page.getByLabel("Section heading (editable)");
   await expect(headings.first()).toHaveValue("WORK EXPERIENCE");
   // Tab from the work experience heading to its "Move down" button, then press Enter
@@ -34,7 +35,7 @@ test("sections can be reordered with the keyboard only", async ({ page }) => {
 });
 
 test("resume color swatches are labelled toggle buttons", async ({ page }) => {
-  await page.goto("/resume-builder");
+  await openAllSections(page);
   const swatches = page.getByRole("button", { name: /^Resume color #/ });
   expect(await swatches.count()).toBeGreaterThan(5);
   const red = page.getByRole("button", { name: "Resume color #ef4444" });

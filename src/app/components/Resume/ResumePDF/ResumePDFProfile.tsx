@@ -1,4 +1,4 @@
-import { useIsClassicTemplate } from "components/Resume/ResumePDF/template";
+import { useTemplate, tint } from "components/Resume/ResumePDF/template";
 import { View } from "@react-pdf/renderer";
 import {
   ResumePDFIcon,
@@ -22,7 +22,20 @@ export const ResumePDFProfile = ({
   isPDF: boolean;
 }) => {
   const { name, email, phone, url, summary, location } = profile;
-  const isClassic = useIsClassicTemplate();
+  const template = useTemplate();
+  const isCenter = template.align === "center";
+  // Banner: a tinted band from edge to edge, cancelling the page and content padding
+  const bannerStyle =
+    template.header === "banner"
+      ? {
+          marginTop: "-" + spacing[8],
+          marginLeft: "-" + spacing[20],
+          marginRight: "-" + spacing[20],
+          padding: `${spacing[8]} ${spacing[20]} ${spacing[4]}`,
+          backgroundColor: tint(themeColor, 0.12),
+          borderBottom: `2pt solid ${themeColor}`,
+        }
+      : {};
   // Several websites can be entered separated by commas (e.g. portfolio, GitHub, LinkedIn)
   const urls = url.split(",").map((u) => u.trim()).filter(Boolean);
   const iconProps: [string, string][] = [
@@ -36,13 +49,14 @@ export const ResumePDFProfile = ({
     <ResumePDFSection
       style={{
         marginTop: spacing["0"],
-        ...(isClassic && { alignItems: "center" }),
+        ...bannerStyle,
+        ...(isCenter && { alignItems: "center" }),
       }}
     >
       <ResumePDFText
         bold={true}
         themeColor={themeColor}
-        style={{ fontSize: "20pt" }}
+        style={{ fontSize: `${template.nameSize}pt` }}
       >
         {name}
       </ResumePDFText>
@@ -52,7 +66,14 @@ export const ResumePDFProfile = ({
           ...styles.flexRowBetween,
           flexWrap: "wrap",
           marginTop: spacing["0.5"],
-          ...(isClassic && { justifyContent: "center", gap: spacing["4"] }),
+          // Modern spreads contacts across the line; the others keep them together
+          ...(isCenter && { justifyContent: "center", gap: spacing["4"] }),
+          ...(!isCenter &&
+            template.id !== "modern" && {
+              justifyContent: "flex-start",
+              columnGap: spacing["5"],
+              rowGap: spacing["1"],
+            }),
         }}
       >
         {iconProps.map(([key, value], idx) => {

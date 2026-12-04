@@ -3,7 +3,7 @@ import type { Style } from "@react-pdf/types";
 import { styles, spacing } from "components/Resume/ResumePDF/styles";
 import { DEBUG_RESUME_PDF_FLAG } from "lib/constants";
 import { DEFAULT_FONT_COLOR } from "lib/redux/settingsSlice";
-import { useIsClassicTemplate } from "components/Resume/ResumePDF/template";
+import { useTemplate } from "components/Resume/ResumePDF/template";
 
 export const ResumePDFSection = ({
   themeColor,
@@ -16,53 +16,65 @@ export const ResumePDFSection = ({
   style?: Style;
   children: React.ReactNode;
 }) => {
-  const isClassic = useIsClassicTemplate();
+  const template = useTemplate();
+  const color = themeColor || DEFAULT_FONT_COLOR;
+  const headingRowStyle: Style = {
+    underline: {
+      borderBottom: `0.75pt solid ${DEFAULT_FONT_COLOR}`,
+      paddingBottom: spacing["0.5"],
+    },
+    rule: { borderBottom: `0.75pt solid ${color}`, paddingBottom: spacing["0.5"] },
+    side: { borderLeft: `3pt solid ${color}`, paddingLeft: spacing["2"] },
+    bar: {},
+    caps: {},
+  }[template.heading];
+  const headingTextStyle: Style =
+    template.heading === "rule"
+      ? { color }
+      : template.heading === "caps"
+        ? { color, letterSpacing: "1.5pt" }
+        : {};
+
   return (
-  <View
-    style={{
-      ...styles.flexCol,
-      gap: spacing["2"],
-      marginTop: spacing["5"],
-      ...style,
-    }}
-  >
-    {heading && (
-      // Move the heading to the next page rather than leave it alone at the bottom
-      <View
-        style={{
-          ...styles.flexRow,
-          alignItems: "center",
-          ...(isClassic && {
-            borderBottom: `0.75pt solid ${DEFAULT_FONT_COLOR}`,
-            paddingBottom: spacing["0.5"],
-          }),
-        }}
-        minPresenceAhead={36}
-      >
-        {themeColor && !isClassic && (
-          <View
+    <View
+      style={{
+        ...styles.flexCol,
+        gap: spacing["2"],
+        marginTop: spacing[template.sectionGap],
+        ...style,
+      }}
+    >
+      {heading && (
+        // Move the heading to the next page rather than leave it alone at the bottom
+        <View
+          style={{ ...styles.flexRow, alignItems: "center", ...headingRowStyle }}
+          minPresenceAhead={36}
+        >
+          {themeColor && template.heading === "bar" && (
+            <View
+              style={{
+                height: "3.75pt",
+                width: "30pt",
+                backgroundColor: themeColor,
+                marginRight: spacing["3.5"],
+              }}
+              debug={DEBUG_RESUME_PDF_FLAG}
+            />
+          )}
+          <Text
             style={{
-              height: "3.75pt",
-              width: "30pt",
-              backgroundColor: themeColor,
-              marginRight: spacing["3.5"],
+              fontWeight: "bold",
+              letterSpacing: "0.3pt", // tracking-wide -> 0.025em * 12 pt = 0.3pt
+              ...headingTextStyle,
             }}
             debug={DEBUG_RESUME_PDF_FLAG}
-          />
-        )}
-        <Text
-          style={{
-            fontWeight: "bold",
-            letterSpacing: "0.3pt", // tracking-wide -> 0.025em * 12 pt = 0.3pt
-          }}
-          debug={DEBUG_RESUME_PDF_FLAG}
-        >
-          {heading}
-        </Text>
-      </View>
-    )}
-    {children}
-  </View>
+          >
+            {heading}
+          </Text>
+        </View>
+      )}
+      {children}
+    </View>
   );
 };
 

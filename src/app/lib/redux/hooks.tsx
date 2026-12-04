@@ -24,6 +24,11 @@ import {
   setSettings,
   type Settings,
 } from "lib/redux/settingsSlice";
+import {
+  initialCoverLetter,
+  setCoverLetter,
+  type CoverLetter,
+} from "lib/redux/coverLetterSlice";
 import { deepMerge } from "lib/deep-merge";
 import type { Resume } from "lib/redux/types";
 
@@ -67,6 +72,9 @@ export const useSetInitialStore = () => {
         state.settings
       ) as Settings;
       dispatch(setSettings(mergedSettingsState));
+    }
+    if (state.coverLetter) {
+      dispatch(setCoverLetter(deepMerge(initialCoverLetter, state.coverLetter) as CoverLetter));
     }
     resumeHistory.reset(); // undo starts from the saved resume, not a blank page
   }, [dispatch]);

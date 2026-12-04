@@ -1,9 +1,10 @@
 import { test, expect } from "@playwright/test";
+import { openAllSections } from "./helpers";
 
 const label = (page: import("@playwright/test").Page, name: string) => page.getByLabel(name, { exact: true });
 
 test("resume checker scores the resume and updates as you fix things", async ({ page }) => {
-  await page.goto("/resume-builder");
+  await openAllSections(page);
   const score = page.getByTestId("resume-score");
   const before = Number((await score.innerText()).split("/")[0]);
   await page.getByText("Check your resume").click();
@@ -16,7 +17,7 @@ test("resume checker scores the resume and updates as you fix things", async ({ 
 });
 
 test("example bullets: guessed from the job title, added in one click, placeholders flagged", async ({ page }) => {
-  await page.goto("/resume-builder");
+  await openAllSections(page);
   await label(page, "Company").fill("Acme");
   await label(page, "Job Title").fill("Shopify Developer");
   await page.locator("summary", { hasText: "Example bullets" }).first().click();
@@ -30,7 +31,7 @@ test("example bullets: guessed from the job title, added in one click, placehold
 });
 
 test("undo, redo and start over (which can be undone)", async ({ page }) => {
-  await page.goto("/resume-builder");
+  await openAllSections(page);
   const undo = page.getByRole("button", { name: "Undo" });
   await expect(undo).toBeDisabled();
   await label(page, "Name").fill("Jane Tester");
@@ -56,7 +57,7 @@ test("undo, redo and start over (which can be undone)", async ({ page }) => {
 });
 
 test("start over survives a reload (saved in the browser)", async ({ page }) => {
-  await page.goto("/resume-builder");
+  await openAllSections(page);
   await label(page, "Name").fill("Temporary Name");
   await page.getByRole("button", { name: "Start over" }).click();
   await page.getByRole("button", { name: "Yes, clear it" }).click();
@@ -66,7 +67,7 @@ test("start over survives a reload (saved in the browser)", async ({ page }) => 
 
 test("copy as plain text puts a readable resume on the clipboard", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto("/resume-builder");
+  await openAllSections(page);
   await label(page, "Name").fill("Jane Tester");
   await label(page, "Company").fill("Acme");
   await label(page, "Job Title").fill("Engineer");
@@ -79,7 +80,7 @@ test("copy as plain text puts a readable resume on the clipboard", async ({ page
 });
 
 test("page count shows how long the PDF is", async ({ page }) => {
-  await page.goto("/resume-builder");
+  await openAllSections(page);
   await label(page, "Name").fill("Jane Tester");
   await expect(page.getByTestId("page-count")).toHaveText("1 page");
 });

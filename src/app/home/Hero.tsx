@@ -16,6 +16,12 @@ export const Hero = () => (
           Create your resume
         </Link>
         <Link
+          href="/templates"
+          className="font-medium text-ink underline decoration-rule decoration-2 underline-offset-4 hover:decoration-ink"
+        >
+          Browse templates
+        </Link>
+        <Link
           href="/resume-parser"
           className="font-medium text-ink underline decoration-rule decoration-2 underline-offset-4 hover:decoration-ink"
         >

@@ -15,7 +15,7 @@ It is a revived and extended version of [OpenResume](https://github.com/xitanggg
 | Framework | Next.js 13.4, React 18 | Next.js 16, React 19 (static export) |
 | PDF libraries | pdfjs 3, React-pdf 3 | pdfjs 6, React-pdf 4 |
 | Known vulnerabilities (`npm audit`, shipped code) | 36 (6 critical), incl. CVE-2024-4367 in the PDF reader | **0** |
-| Tests | 7 unit tests | 46 unit + 30 browser (Playwright) tests, run on every push |
+| Tests | 7 unit tests | 46 unit + 44 browser (Playwright) tests, run on every push |
 | Accessibility | Not checked | axe (WCAG 2.1 AA) passes on every page; keyboard-only section reordering tested |
 | Lint | ESLint 8 | ESLint 9 with React Compiler rules, 0 problems |
 | Security headers | None | Content-Security-Policy, HSTS, nosniff and more; browser tests run under the same policy |
@@ -33,7 +33,10 @@ It is a revived and extended version of [OpenResume](https://github.com/xitanggg
 - **Undo/redo and Start over** (which can itself be undone).
 - **Copy text:** a plain-text version for online application forms. **Page count** next to the zoom.
 - **Match a job description.** Paste a job post and see a match score with found and missing keywords. It runs in the browser with no AI and no network calls, and keeps tech names intact (C++, Node.js, CI/CD).
-- **Classic template.** Black and white, centered name, underlined headings, still single column.
+- **Five templates:** Modern, Classic (black and white), Banner (tinted header), Minimal and Compact, in any color. All are single column, and each one has its own ATS read-back test.
+- **Template gallery** (`/templates`): every template drawn by the real PDF renderer, with a color preview; picking one keeps your saved resume.
+- **Step-by-step builder:** Contact → Experience → Education → Projects → Skills → Extra → Design → Check & download, with a progress bar and the live preview always visible. An "All sections" switch shows everything on one page; the choice is remembered.
+- **Cover letter builder** (`/cover-letter`): shares the resume's contact details, template and color so the two match; starts from an example with [brackets]; PDF download and plain-text copy.
 - **Dark design:** an ink desk, dark section sheets and a white resume page; a yellow highlighter marks main actions and matched keywords.
 
 | Job description match | Classic template |

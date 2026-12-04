@@ -5,6 +5,7 @@ import { parseResumeFromPdf } from "lib/parse-resume-from-pdf";
 import {
   getHasUsedAppBefore,
   saveStateToLocalStorage,
+  loadStateFromLocalStorage,
 } from "lib/redux/local-storage";
 import { type ShowForm, initialSettings } from "lib/redux/settingsSlice";
 import { useRouter } from "next/navigation";
@@ -126,7 +127,8 @@ export const ResumeDropzone = ({
       settings.formToHeading.custom = json.customHeading;
     }
 
-    saveStateToLocalStorage({ resume, settings });
+    // Keep anything else already saved (e.g. a cover letter); only the resume is replaced
+    saveStateToLocalStorage({ ...loadStateFromLocalStorage(), resume, settings });
     router.push("/resume-builder");
   };
 
