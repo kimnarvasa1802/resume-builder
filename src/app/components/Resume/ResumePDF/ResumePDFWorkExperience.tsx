@@ -24,7 +24,12 @@ export const ResumePDFWorkExperience = ({
           idx > 0 && company === workExperiences[idx - 1].company;
 
         return (
-          <View key={idx} style={idx !== 0 ? { marginTop: spacing["2"] } : {}}>
+          // wrap={false}: never split one job across two pages
+          <View
+            key={idx}
+            wrap={false}
+            style={idx !== 0 ? { marginTop: spacing["2"] } : {}}
+          >
             {!hideCompanyName && (
               <ResumePDFText bold={true}>{company}</ResumePDFText>
             )}

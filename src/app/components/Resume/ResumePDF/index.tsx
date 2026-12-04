@@ -102,11 +102,17 @@ export const ResumePDF = ({
             color: DEFAULT_FONT_COLOR,
             fontFamily,
             fontSize: fontSize + "pt",
+            // Padding on Page repeats on every page, so page 2+ get margins too
+            paddingTop: spacing[8],
+            paddingBottom: spacing[8],
           }}
         >
           {Boolean(settings.themeColor) && (
             <View
               style={{
+                position: "absolute",
+                top: 0,
+                left: 0,
                 width: spacing["full"],
                 height: spacing[3.5],
                 backgroundColor: themeColor,

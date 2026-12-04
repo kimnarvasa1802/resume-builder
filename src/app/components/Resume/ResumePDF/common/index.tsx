@@ -24,7 +24,11 @@ export const ResumePDFSection = ({
     }}
   >
     {heading && (
-      <View style={{ ...styles.flexRow, alignItems: "center" }}>
+      // Move the heading to the next page rather than leave it alone at the bottom
+      <View
+        style={{ ...styles.flexRow, alignItems: "center" }}
+        minPresenceAhead={36}
+      >
         {themeColor && (
           <View
             style={{

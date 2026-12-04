@@ -28,7 +28,7 @@ export const ResumePDFEducation = ({
           const showDescriptions = descriptions.join() !== "";
 
           return (
-            <View key={idx}>
+            <View key={idx} wrap={false}>
               {!hideSchoolName && (
                 <ResumePDFText bold={true}>{school}</ResumePDFText>
               )}

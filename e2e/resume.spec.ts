@@ -103,3 +103,49 @@ test("importing a JSON file that isn't a resume shows an error", async ({ page }
   await expect(page.getByRole("alert").filter({ hasText: "isn't a JSON Resume" })).toBeVisible();
   expect(page.url()).toContain("/resume-import");
 });
+
+test("multi-page PDF: every page has top and bottom margins, and jobs are not split (upstream #13, #65, #132)", async ({ page }, testInfo) => {
+  const jobs = [...Array(9)].map((_, i) => ({
+    company: `Company ${i + 1}`,
+    jobTitle: `Engineer ${i + 1}`,
+    date: "Jan 2020 - Present",
+    descriptions: [...Array(5)].map((_, b) => `Job ${i + 1} achievement ${b + 1}: shipped a feature that improved an important metric for customers.`),
+  }));
+  const resume = {
+    profile: { name: "Long Resume", email: "long@example.com", phone: "", url: "", summary: "", location: "" },
+    workExperiences: jobs,
+    educations: [{ school: "State University", degree: "BS", date: "2019", gpa: "", descriptions: [] }],
+    projects: [{ project: "", date: "", descriptions: [] }],
+    skills: { featuredSkills: [...Array(6)].map(() => ({ skill: "", rating: 4 })), descriptions: [] },
+    custom: { descriptions: [] },
+  };
+  await page.addInitScript((state) => localStorage.setItem("open-resume-state", state), JSON.stringify({ resume }));
+  await page.goto("/resume-builder");
+  await expect(page.getByLabel("Name", { exact: true })).toHaveValue("Long Resume");
+  await page.waitForTimeout(2000);
+  const [download] = await Promise.all([page.waitForEvent("download"), page.getByText("Download Resume").click()]);
+  const file = testInfo.outputPath("long.pdf");
+  await download.saveAs(file);
+
+  const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
+  const pdf = await pdfjs.getDocument({ data: new Uint8Array(fs.readFileSync(file)) }).promise;
+  expect(pdf.numPages).toBeGreaterThanOrEqual(2);
+  const pageOf = new Map<string, number>();
+  const MIN_MARGIN = 20; // pt; page 1 starts ~22pt down by design (theme bar + name)
+  for (let p = 1; p <= pdf.numPages; p++) {
+    const pg = await pdf.getPage(p);
+    const height = pg.getViewport({ scale: 1 }).height;
+    const items = (await pg.getTextContent()).items.filter((i): i is typeof i & { str: string; transform: number[]; height: number } => "str" in i && i.str.trim() !== "");
+    for (const i of items) pageOf.set(i.str, p);
+    const top = Math.min(...items.map((i) => height - i.transform[5] - i.height));
+    const bottom = Math.min(...items.map((i) => i.transform[5]));
+    expect(top, `top margin on page ${p}`).toBeGreaterThanOrEqual(MIN_MARGIN);
+    expect(bottom, `bottom margin on page ${p}`).toBeGreaterThanOrEqual(MIN_MARGIN);
+  }
+  for (let j = 1; j <= jobs.length; j++) {
+    const first = pageOf.get(`Company ${j}`);
+    const last = Array.from(pageOf.entries()).find(([s]) => s.startsWith(`Job ${j} achievement 5`))?.[1];
+    expect(first, `Company ${j} found`).toBeDefined();
+    expect(last, `job ${j} on one page`).toBe(first);
+  }
+});

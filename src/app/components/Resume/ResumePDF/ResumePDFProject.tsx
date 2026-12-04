@@ -19,7 +19,7 @@ export const ResumePDFProject = ({
   return (
     <ResumePDFSection themeColor={themeColor} heading={heading}>
       {projects.map(({ project, date, descriptions }, idx) => (
-        <View key={idx}>
+        <View key={idx} wrap={false}>
           <View
             style={{
               ...styles.flexRowBetween,
