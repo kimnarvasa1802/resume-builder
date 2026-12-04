@@ -35,3 +35,35 @@ The state of OpenResume as inherited (upstream commit `4f8255a`, 2024-10-29), re
 | #39 / #20 Markdown or rich text | 6+3 | Later |
 | #25 Editable document (DOCX) | 3 | Out of scope |
 | #27 AI tailoring to a job description | 3 | Out of scope; the keyword match (M3) covers part of it without AI |
+
+# M1 modernize (2026-12-04)
+
+| | Before | After |
+|---|---|---|
+| Next.js | 13.4.4 (`standalone`) | 16.5 (Turbopack, static `export` for Cloudflare Pages) |
+| React | 18.2 | 19.3 |
+| `@react-pdf/renderer` | 3.1.10 | 4.9 |
+| `pdfjs-dist` | 3.7 | 6.5 |
+| Redux Toolkit / react-redux | 1.9 / 8 | 2.16 / 9 |
+| Jest | 29 | 30 |
+| ESLint | 8, `.eslintrc.json` | 9, flat `eslint.config.mjs` |
+| `npm audit` | 36 (6 critical, 17 high) | **0 in shipped code**; 18 moderate in Jest's own dev tooling (glob/minimatch), no fix upstream yet |
+
+## What broke and how it was fixed
+- **Parser crashed** (`fontName.toLowerCase` of undefined): pdfjs 6 drops font names unless asked. Fix: `fontExtraProperties: true` in `read-pdf.ts`. The parser uses font names to detect bold text.
+- pdfjs worker: `pdf.worker.entry` no longer exists → `new URL("pdfjs-dist/build/pdf.worker.min.mjs", import.meta.url)`.
+- CVE-2024-4367 is gone with pdfjs ≥ 4.2.67 (the eval font path was removed), so `isEvalSupported` is no longer needed.
+- Turbopack can't resolve `@import url("/fonts/fonts.css")` from `public/` → loaded with a `<link>` in `layout.tsx`.
+- React 19 removed the global `JSX` namespace → `React.JSX.Element`. React-pdf 4: `update(document)` needs the document.
+- Static export has no image optimizer → `images: { unoptimized: true }` (the testimonial images were 404s).
+- Removed `@vercel/analytics` and the unused `pdfjs` package. Regenerated the lockfile (a stale optional `canvas@2` entry blocked Jest 30).
+
+## Checked
+- `tsc`, `npm run build`, `npm run test:ci` (7/7), `npm run lint` (0 errors).
+- Browser smoke test (Chrome, static `out/`): all 4 pages load; the builder downloads a real PDF; the parser reads the name back from that PDF; no page errors.
+
+## Known, not fixed yet
+- 7 lint warnings from the new React Compiler rules (`set-state-in-effect` in InputGroup, NonEnglishFontsCSSLoader, Testimonials, resume-import; `static-components` in ResumeParserAlgorithmArticle). This pattern worked before; refactor later.
+- Next 16 static export: link prefetches request `/<route>/__next.<route>.__PAGE__.txt` but the export writes `/<route>/__next.<route>/__PAGE__.txt`, so prefetches 404. Navigation still works (full page fetch). Recheck after the next Next.js release or on Cloudflare Pages.
+- Tailwind stays on 3.4; v4 is a separate migration with no user benefit. Do it only if needed.
+- Not deployed yet: Cloudflare Pages needs your account (`npx wrangler pages deploy out`).

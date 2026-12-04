@@ -1,9 +1,8 @@
-// Getting pdfjs to work is tricky. The following 3 lines would make it work
-// https://stackoverflow.com/a/63486898/7699841
 import * as pdfjs from "pdfjs-dist";
-// @ts-ignore
-import pdfjsWorker from "pdfjs-dist/build/pdf.worker.entry";
-pdfjs.GlobalWorkerOptions.workerSrc = pdfjsWorker;
+pdfjs.GlobalWorkerOptions.workerSrc = new URL(
+  "pdfjs-dist/build/pdf.worker.min.mjs",
+  import.meta.url
+).toString();
 
 import type { TextItem as PdfjsTextItem } from "pdfjs-dist/types/src/display/api";
 import type { TextItem, TextItems } from "lib/parse-resume-from-pdf/types";
@@ -22,8 +21,9 @@ import type { TextItem, TextItems } from "lib/parse-resume-from-pdf/types";
  * }
  */
 export const readPdf = async (fileUrl: string): Promise<TextItems> => {
-  // isEvalSupported: false blocks CVE-2024-4367 (a crafted PDF running JavaScript); users upload PDFs here
-  const pdfFile = await pdfjs.getDocument({ url: fileUrl, isEvalSupported: false })
+  // pdfjs >= 4.2.67 has no eval font path, so CVE-2024-4367 no longer applies
+  // fontExtraProperties keeps font names (e.g. "Arial-BoldMT"); the parser uses them to detect bold
+  const pdfFile = await pdfjs.getDocument({ url: fileUrl, fontExtraProperties: true })
     .promise;
   let textItems: TextItems = [];
 
