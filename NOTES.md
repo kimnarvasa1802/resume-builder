@@ -75,3 +75,17 @@ The state of OpenResume as inherited (upstream commit `4f8255a`, 2024-10-29), re
   - the app's parser reads that PDF back (name, email, company, job title, school), so upstream **#145 does not reproduce** for a basic one-column resume.
 - **Bug found and fixed:** on `/resume-parser`, the built-in example still parsing could finish after the user's upload and overwrite their result. The effect now ignores stale results.
 - GitHub Actions (`.github/workflows/ci.yml`): lint → unit tests → build (also type-checks) → e2e, on every push and PR. Green.
+
+# M3 features, part 1 (2026-12-04)
+## JSON Resume import/export (upstream #18 14👍, #12; also covers #1 certificates, #113 awards)
+- `src/app/lib/json-resume.ts` converts both ways. Free-text dates ↔ ISO dates (`Jun 2022 - Present` ↔ `startDate: 2022-06`; a single date is an end date, like graduation). "Degree in Major" ↔ `studyType` + `area`. Featured skill ratings ↔ `level: "n/5"`.
+- Sections OpenResume has no form for (certificates, awards, publications, volunteer work, languages, interests) become bullets in the custom section. The custom section and its heading are exported under an `openresume` key, so our own export round-trips losslessly.
+- Import is a trust boundary: 1 MB file cap, type checks, at most 50 items and 2,000 characters per field, and a clear error for non-resume JSON.
+- Known limit: dates that aren't recognisable ("Summer 2021") are dropped on export.
+- Tests: 18 unit tests (dates, mapping, lossless round trip, the official jsonresume sample, bad input) and 2 e2e (export → import in a fresh browser; bad file shows an error).
+
+## Multi-page layout (upstream #13 10👍, #65, #132)
+- Measured before the fix (3-page resume): page 2 and 3 text started at **-0.8pt** (cut at the paper edge), page 1 bottom 9pt, job 5 split across pages.
+- After: every page has 24pt top/bottom padding (page 2+ text at ~29pt). The theme bar is pinned to the top edge, so page 1 is unchanged (22.6pt vs 21.1pt). Each job, school and project stays on one page. Headings need 36pt of content after them or move to the next page.
+- Upstream PR #60 (never merged) set whole sections to "don't split", which leaves big gaps; this fix works per entry.
+- e2e test checks margins on every page and that no job is split.
