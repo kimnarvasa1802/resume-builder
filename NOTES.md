@@ -118,4 +118,4 @@ The state of OpenResume as inherited (upstream commit `4f8255a`, 2024-10-29), re
 - Branding: visible name "Resume Builder"; FAQ credits OpenResume and its authors and says this version isn't affiliated. Testimonials (quotes about the original product) removed.
 - README rewritten with before/after, fixed issues, tests, screenshots (`docs/`). Original README in `docs/ORIGINAL_README.md`.
 - Portfolio card: branch `add-resume-builder` in the portfolio repo (not merged; merge after the subdomain is live).
-- Not done: Cloudflare deploy and `resume.kimpose.com` (blocked by permissions here; steps in the plan), upstream PR to OpenResume (your call).
+- Not done: Cloudflare deploy and `resume.kimpose.com` (blocked by permissions here; steps in the README Deploy section), upstream PR to OpenResume (your call).
