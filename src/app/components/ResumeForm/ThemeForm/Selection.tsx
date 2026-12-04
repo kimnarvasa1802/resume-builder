@@ -34,9 +34,14 @@ const Selection = ({
       onClick={onClick}
       style={isSelected ? selectedStyle : style}
       onKeyDown={(e) => {
-        if (["Enter", " "].includes(e.key)) onClick();
+        if (["Enter", " "].includes(e.key)) {
+          e.preventDefault(); // don't scroll the page on Space
+          onClick();
+        }
       }}
       tabIndex={0}
+      role="button"
+      aria-pressed={isSelected}
     >
       {children}
     </div>
@@ -161,3 +166,32 @@ export const DocumentSizeSelections = ({
     </SelectionsWrapper>
   );
 };
+
+export const TemplateSelections = ({
+  selectedTemplate,
+  themeColor,
+  handleSettingsChange,
+}: {
+  themeColor: string;
+  selectedTemplate: string;
+  handleSettingsChange: (field: GeneralSetting, value: string) => void;
+}) => (
+  <SelectionsWrapper>
+    {[
+      ["modern", "Modern", "(color accents)"],
+      ["classic", "Classic", "(black & white)"],
+    ].map(([value, name, note]) => (
+      <Selection
+        key={value}
+        selectedColor={themeColor}
+        isSelected={value === selectedTemplate}
+        onClick={() => handleSettingsChange("template", value)}
+      >
+        <div className="flex flex-col items-center">
+          <div>{name}</div>
+          <div className="text-xs">{note}</div>
+        </div>
+      </Selection>
+    ))}
+  </SelectionsWrapper>
+);

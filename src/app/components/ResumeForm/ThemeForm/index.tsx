@@ -4,6 +4,7 @@ import { THEME_COLORS } from "components/ResumeForm/ThemeForm/constants";
 import { InlineInput } from "components/ResumeForm/ThemeForm/InlineInput";
 import {
   DocumentSizeSelections,
+  TemplateSelections,
   FontFamilySelectionsCSR,
   FontSizeSelections,
 } from "components/ResumeForm/ThemeForm/Selection";
@@ -19,7 +20,7 @@ import { Cog6ToothIcon } from "@heroicons/react/24/outline";
 
 export const ThemeForm = () => {
   const settings = useAppSelector(selectSettings);
-  const { fontSize, fontFamily, documentSize } = settings;
+  const { fontSize, fontFamily, documentSize, template } = settings;
   const themeColor = settings.themeColor || DEFAULT_THEME_COLOR;
   const dispatch = useAppDispatch();
 
@@ -35,6 +36,14 @@ export const ThemeForm = () => {
           <h1 className="text-lg font-semibold tracking-wide text-gray-900 ">
             Resume Setting
           </h1>
+        </div>
+        <div>
+          <InputGroupWrapper label="Template" />
+          <TemplateSelections
+            themeColor={themeColor}
+            selectedTemplate={template}
+            handleSettingsChange={handleSettingsChange}
+          />
         </div>
         <div>
           <InlineInput

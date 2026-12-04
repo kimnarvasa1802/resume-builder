@@ -166,3 +166,19 @@ test("job description match shows found and missing keywords, and updates as you
   await expect(page.getByRole("list", { name: "Found" })).toContainText("graphql");
   await expect(missing).not.toContainText("graphql");
 });
+
+test("Classic template: selectable, keeps a clean text layer", async ({ page }, testInfo) => {
+  await page.goto("/resume-builder");
+  await page.getByLabel("Name", { exact: true }).fill("Jane Classic");
+  await page.getByLabel("Company", { exact: true }).fill("Acme Corp");
+  const classic = page.getByRole("button", { name: /Classic/ });
+  await classic.press("Enter"); // keyboard works too
+  await expect(classic).toHaveAttribute("aria-pressed", "true");
+  await page.waitForTimeout(1500);
+  const [download] = await Promise.all([page.waitForEvent("download"), page.getByText("Download Resume").click()]);
+  const file = testInfo.outputPath("classic.pdf");
+  await download.saveAs(file);
+  const text = await pdfText(file);
+  expect(text.indexOf("Jane Classic")).toBeGreaterThanOrEqual(0);
+  expect(text.indexOf("Acme Corp")).toBeGreaterThan(text.indexOf("Jane Classic"));
+});

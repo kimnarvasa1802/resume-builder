@@ -1,3 +1,4 @@
+import { useIsClassicTemplate } from "components/Resume/ResumePDF/template";
 import { View } from "@react-pdf/renderer";
 import {
   ResumePDFIcon,
@@ -21,6 +22,7 @@ export const ResumePDFProfile = ({
   isPDF: boolean;
 }) => {
   const { name, email, phone, url, summary, location } = profile;
+  const isClassic = useIsClassicTemplate();
   // Several websites can be entered separated by commas (e.g. portfolio, GitHub, LinkedIn)
   const urls = url.split(",").map((u) => u.trim()).filter(Boolean);
   const iconProps: [string, string][] = [
@@ -31,7 +33,12 @@ export const ResumePDFProfile = ({
   ];
 
   return (
-    <ResumePDFSection style={{ marginTop: spacing["0"] }}>
+    <ResumePDFSection
+      style={{
+        marginTop: spacing["0"],
+        ...(isClassic && { alignItems: "center" }),
+      }}
+    >
       <ResumePDFText
         bold={true}
         themeColor={themeColor}
@@ -45,6 +52,7 @@ export const ResumePDFProfile = ({
           ...styles.flexRowBetween,
           flexWrap: "wrap",
           marginTop: spacing["0.5"],
+          ...(isClassic && { justifyContent: "center", gap: spacing["4"] }),
         }}
       >
         {iconProps.map(([key, value], idx) => {

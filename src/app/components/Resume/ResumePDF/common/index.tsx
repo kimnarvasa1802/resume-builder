@@ -3,6 +3,7 @@ import type { Style } from "@react-pdf/types";
 import { styles, spacing } from "components/Resume/ResumePDF/styles";
 import { DEBUG_RESUME_PDF_FLAG } from "lib/constants";
 import { DEFAULT_FONT_COLOR } from "lib/redux/settingsSlice";
+import { useIsClassicTemplate } from "components/Resume/ResumePDF/template";
 
 export const ResumePDFSection = ({
   themeColor,
@@ -14,7 +15,9 @@ export const ResumePDFSection = ({
   heading?: string;
   style?: Style;
   children: React.ReactNode;
-}) => (
+}) => {
+  const isClassic = useIsClassicTemplate();
+  return (
   <View
     style={{
       ...styles.flexCol,
@@ -26,10 +29,17 @@ export const ResumePDFSection = ({
     {heading && (
       // Move the heading to the next page rather than leave it alone at the bottom
       <View
-        style={{ ...styles.flexRow, alignItems: "center" }}
+        style={{
+          ...styles.flexRow,
+          alignItems: "center",
+          ...(isClassic && {
+            borderBottom: `0.75pt solid ${DEFAULT_FONT_COLOR}`,
+            paddingBottom: spacing["0.5"],
+          }),
+        }}
         minPresenceAhead={36}
       >
-        {themeColor && (
+        {themeColor && !isClassic && (
           <View
             style={{
               height: "3.75pt",
@@ -53,7 +63,8 @@ export const ResumePDFSection = ({
     )}
     {children}
   </View>
-);
+  );
+};
 
 export const ResumePDFText = ({
   bold = false,
