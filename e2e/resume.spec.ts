@@ -182,3 +182,22 @@ test("Classic template: selectable, keeps a clean text layer", async ({ page }, 
   expect(text.indexOf("Jane Classic")).toBeGreaterThanOrEqual(0);
   expect(text.indexOf("Acme Corp")).toBeGreaterThan(text.indexOf("Jane Classic"));
 });
+
+test.describe("Chinese resume (browser language zh-CN)", () => {
+  test.use({ locale: "zh-CN" });
+  test("the compressed Chinese font (WOFF) renders into a PDF with real text", async ({ page }, testInfo) => {
+    const settings = { fontFamily: "NotoSansSC" };
+    await page.addInitScript((s) => localStorage.setItem("open-resume-state", s), JSON.stringify({ settings }));
+    await page.goto("/resume-builder");
+    await page.getByLabel("Name", { exact: true }).fill("张伟");
+    await page.getByLabel("Company", { exact: true }).fill("阿里巴巴");
+    await page.waitForTimeout(3000); // ~10 MB font to load
+    const [download] = await Promise.all([page.waitForEvent("download", { timeout: 60000 }), page.getByText("Download Resume").click()]);
+    const file = testInfo.outputPath("zh.pdf");
+    await download.saveAs(file);
+    const text = await pdfText(file);
+    expect(text).toContain("张");
+    expect(text).toContain("阿里巴巴");
+    expect(fs.readFileSync(file).toString("latin1")).toMatch(/NotoSansSC/); // the font really is embedded
+  });
+});

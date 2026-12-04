@@ -1,4 +1,5 @@
 "use client";
+import { getFontUrl } from "components/fonts/constants";
 import { useMemo } from "react";
 import Frame from "react-frame-component";
 import {
@@ -20,8 +21,8 @@ const getIframeInitialContent = (isA4: boolean) => {
     .map(
       (
         font
-      ) => `<link rel="preload" as="font" href="/fonts/${font}-Regular.ttf" type="font/ttf" crossorigin="anonymous">
-<link rel="preload" as="font" href="/fonts/${font}-Bold.ttf" type="font/ttf" crossorigin="anonymous">`
+      ) => `<link rel="preload" as="font" href="${getFontUrl(font, "Regular")}" crossorigin="anonymous">
+<link rel="preload" as="font" href="${getFontUrl(font, "Bold")}" crossorigin="anonymous">`
     )
     .join("");
 
@@ -29,8 +30,8 @@ const getIframeInitialContent = (isA4: boolean) => {
     .map(
       (
         font
-      ) => `@font-face {font-family: "${font}"; src: url("/fonts/${font}-Regular.ttf");}
-@font-face {font-family: "${font}"; src: url("/fonts/${font}-Bold.ttf"); font-weight: bold;}`
+      ) => `@font-face {font-family: "${font}"; src: url("${getFontUrl(font, "Regular")}");}
+@font-face {font-family: "${font}"; src: url("${getFontUrl(font, "Bold")}"); font-weight: bold;}`
     )
     .join("");
 

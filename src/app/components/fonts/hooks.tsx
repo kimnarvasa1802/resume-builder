@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { Font } from "@react-pdf/renderer";
-import { ENGLISH_FONT_FAMILIES } from "components/fonts/constants";
+import { ENGLISH_FONT_FAMILIES, getFontUrl } from "components/fonts/constants";
 import { getAllFontFamiliesToLoad } from "components/fonts/lib";
 
 /**
@@ -14,10 +14,10 @@ export const useRegisterReactPDFFont = () => {
         family: fontFamily,
         fonts: [
           {
-            src: `fonts/${fontFamily}-Regular.ttf`,
+            src: getFontUrl(fontFamily, "Regular"),
           },
           {
-            src: `fonts/${fontFamily}-Bold.ttf`,
+            src: getFontUrl(fontFamily, "Bold"),
             fontWeight: "bold",
           },
         ],

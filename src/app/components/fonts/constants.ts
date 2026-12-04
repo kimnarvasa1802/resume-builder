@@ -60,6 +60,15 @@ export const NON_ENGLISH_FONT_FAMILY_TO_LANGUAGE: Record<
 };
 
 export type FontFamily = EnglishFontFamily | NonEnglishFontFamily;
+
+/**
+ * Font file URL. CJK fonts are WOFF (compressed, ~10 MB instead of ~26 MB) because
+ * Cloudflare serves files up to 25 MiB; React-pdf and browsers both read WOFF.
+ */
+export const getFontUrl = (fontFamily: string, weight: "Regular" | "Bold") =>
+  `/fonts/${fontFamily}-${weight}.${
+    (NON_ENGLISH_FONT_FAMILIES as readonly string[]).includes(fontFamily) ? "woff" : "ttf"
+  }`;
 export const FONT_FAMILY_TO_STANDARD_SIZE_IN_PT: Record<FontFamily, number> = {
   // Sans Serif Fonts
   Roboto: 11,
