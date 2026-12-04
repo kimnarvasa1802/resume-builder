@@ -2,9 +2,9 @@ import "globals.css";
 import { TopNavBar } from "components/TopNavBar";
 
 export const metadata = {
-  title: "OpenResume - Free Open-source Resume Builder and Parser",
+  title: "Resume Builder - Free, Private, ATS-Friendly Resumes",
   description:
-    "OpenResume is a free, open-source, and powerful resume builder that allows anyone to create a modern professional resume in 3 simple steps. For those who have an existing resume, OpenResume also provides a resume parser to help test and confirm its ATS readability.",
+    "Free open-source resume builder that runs in your browser: ATS-friendly PDFs, JSON Resume import/export, job description keyword match and a resume parser. Based on OpenResume.",
 };
 
 export default function RootLayout({

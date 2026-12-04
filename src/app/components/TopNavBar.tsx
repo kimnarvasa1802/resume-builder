@@ -1,8 +1,6 @@
 "use client";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
-import logoSrc from "public/logo.svg";
 import { cx } from "lib/cx";
 
 export const TopNavBar = () => {
@@ -18,14 +16,11 @@ export const TopNavBar = () => {
       )}
     >
       <div className="flex h-10 w-full items-center justify-between">
-        <Link href="/">
-          <span className="sr-only">OpenResume</span>
-          <Image
-            src={logoSrc}
-            alt="OpenResume Logo"
-            className="h-8 w-full"
-            priority
-          />
+        <Link
+          href="/"
+          className="text-primary text-xl font-bold tracking-tight lg:text-2xl"
+        >
+          Resume Builder
         </Link>
         <nav
           aria-label="Site Nav Bar"
@@ -45,7 +40,7 @@ export const TopNavBar = () => {
           ))}
           <div className="ml-1 mt-1">
             <iframe
-              src="https://ghbtns.com/github-btn.html?user=xitanggg&repo=open-resume&type=star&count=true"
+              src="https://ghbtns.com/github-btn.html?user=kimnarvasa1802&repo=resume-builder&type=star&count=true"
               width="100"
               height="20"
               className="overflow-hidden border-none"

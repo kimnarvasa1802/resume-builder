@@ -98,7 +98,7 @@ export const ResumePDF = ({
 
   return (
     <ClassicTemplateContext.Provider value={isClassic}>
-      <Document title={`${name} Resume`} author={name} producer={"OpenResume"}>
+      <Document title={`${name} Resume`} author={name} producer={"Resume Builder (based on OpenResume)"}>
         <Page
           size={documentSize === "A4" ? "A4" : "LETTER"}
           style={{
